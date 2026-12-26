@@ -487,20 +487,13 @@
   function meaningInline(zh, en) {
     return esc(FI.formatMeaning(zh, en, pref().meaningLang))
   }
-  function exampleSentence(ex) {
-    const text = String(ex?.fi ?? '')
-    const token = String(ex?.token ?? '')
-    const i = token ? text.toLocaleLowerCase('ja').indexOf(token.toLocaleLowerCase('ja')) : -1
-    if (i < 0) return esc(text)
-    return `${esc(text.slice(0, i))}<b class="ex-word">${esc(text.slice(i, i + token.length))}</b>${esc(text.slice(i + token.length))}`
-  }
-  function exampleBlock(ex) {
+  function exampleBlock(ex,word) {
     if (!ex?.fi) return ''
     // The example is never chained after the word: it stays opt-in behind the
     // speaker button. Provenance notes live in the ⓘ panel, not on the card.
     return `<div class="example">
-      <div class="example-head"><b>${th('mem.example')}</b>${ex.machineZh && pref().meaningLang !== 'en' ? '<small>' + (uiLang() === 'en' ? 'Machine-translated Chinese' : '中文机译 · 待校对') + '</small>' : ''}</div>
-      <div class="example-fi fi">${exampleSentence(ex)} ${speechButton(ex.fi, ex.audio?.path, 'audio.example', 'ex-speak')}</div>
+      <div class="example-head"><b>${th('mem.example')}</b><span class="ja-hint">${uiLang()==='en'?'Tap any word':'点词看解析'}</span>${ex.machineZh && pref().meaningLang !== 'en' ? '<small>' + (uiLang() === 'en' ? 'Machine-translated Chinese' : '中文机译 · 待校对') + '</small>' : ''}</div>
+      <div class="example-fi fi">${FI.Examples.mark(ex.fi,ex.token,-1,word)} ${speechButton(ex.fi, ex.audio?.path, 'audio.example', 'ex-speak')}</div>
       <div class="example-meaning">${ex.zh ? meaningLines(ex.zh, ex.en) : esc(ex.en)}</div>
     </div>`
   }
@@ -1873,7 +1866,7 @@
          <b class="flash-word">${esc(card.label)}</b><small>${esc(card.ipa)}</small>`
       : `<span class="tip">${th('game.flashcard.answer')}</span><div class="flash-prompt">${meaningLines(card.meaning.zh, card.meaning.en)}</div>`
     const back = card.kind === 'word'
-      ? `<b class="flash-word">${esc(card.label)}</b><div class="flash-meaning">${meaningLines(card.meaning.zh, card.meaning.en)}</div>${exampleBlock(card.example)}`
+      ? `<b class="flash-word">${esc(card.label)}</b><div class="flash-meaning">${meaningLines(card.meaning.zh, card.meaning.en)}</div>${exampleBlock(card.example,maps.words.get(card.itemId))}`
       : `<div class="flash-sentence fi">${esc(card.label)}</div><div class="flash-meaning">${meaningLines(card.meaning.zh, card.meaning.en)}</div>`
     return `<div class="game-flash">
       <p class="tip">${th('game.flashcard.hint')}</p>
@@ -3206,7 +3199,7 @@
           <details><summary><span>${uiLang()==='zh'?'同组':'Same group'}</span>
             <b lang="ja">${esc(word.lemma)}</b>${FI.icon('right')}</summary>
             ${comparison.map(text => `<div class="fi" lang="ja">${esc(text)}</div>`).join('')}
-            ${exampleBlock(word.example)}</details>
+            ${exampleBlock(word.example,word)}</details>
           ${speechButton(word.lemma, FI.itemAudio(word), 'audio.word')}
           <div class="linked-meaning">${meaningInline(zh, en)}</div>
         </div>`
@@ -3224,7 +3217,7 @@
         <p class="ipa">${esc(item.ipa)}${speechButton(item.lemma, FI.itemAudio(item), 'audio.word')}</p>
         <div class="badges"><span class="badge blue">${esc(item.cefr)}</span><span class="badge">${esc(FI.posText(item, uiLang()))}</span>${verbBadge}</div>
         <div class="gloss-box">${meaningLines(s.zh, s.en)}</div>
-        ${exampleBlock(item.example)}
+        ${exampleBlock(item.example,item)}
         ${wordGrammar(item)}
         ${FI.Island.knownButton(item.id,uiLang())}
         ${relatedWords(item)}
@@ -3234,7 +3227,7 @@
 
   function memorizeSentence(item) {
     return `<div class="cloze-q" style="text-align:left">
-        <div class="fi" style="font-size:26px">${esc(item.fiText)} ${speechButton(item.fiText, item.audio?.path, 'audio.sentence')}</div>
+        <div class="fi" style="font-size:26px">${FI.Examples.mark(item.fiText)} ${speechButton(item.fiText, item.audio?.path, 'audio.sentence')}</div>
         ${meaningLines(item.zhText, item.enText)}
       </div>
       <div class="badges"><span class="badge blue">${esc(item.cefr)}</span>${item.grammarPoints.map((c) => `<span class="badge amber">${esc(FI.caseName(c, uiLang()))}</span>`).join('')}</div>
@@ -3744,7 +3737,7 @@
           ${sentenceGoal(q, true)}
           ${fb.typed ? spellingComparison(fb.typed, q.answer) : ''}
           ${speedButtons({ audioText: label, audioFile: FI.itemAudio(item) })}</div>
-        ${g.kind === 'word' ? exampleBlock(item.example) : ''}
+        ${g.kind === 'word' ? exampleBlock(item.example,item) : ''}
         <div class="outcome-actions">
           ${retry ? '' : `<button class="btn primary" data-act="quick-retry">${th('quick.try')}</button>`}
           <button class="btn" data-act="quick-next">${th(retry ? 'letters.next' : 'quick.skip')}</button>

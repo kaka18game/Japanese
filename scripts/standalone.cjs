@@ -9,8 +9,8 @@ function uri(p) {
 }
 const script = source=>'<script>\n'+source.replace(/<\/script/gi,'<\\/script')+'\n</script>'
 const resources = {}
-for(const file of fs.readdirSync('assets/sound')){
-  const p='assets/sound/'+file
+for(const dir of ['sound','voice'])for(const file of fs.readdirSync('assets/'+dir)){
+  const p='assets/'+dir+'/'+file
   resources[p]=uri(p)
 }
 const docs=['classic.html','data/words.csv','data/sentences.csv','CREDITS.md'].map(p=>[p,read(p)])

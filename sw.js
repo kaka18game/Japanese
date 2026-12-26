@@ -2,7 +2,7 @@
 // CI stamps a new snapshot on each deployment. Scope caches to this Pages path.
 const base = self.registration.scope
 const prefix = 'nihongo-island:' + base
-const shell = prefix + 'shell:island-2'
+const shell = prefix + 'shell:island-3'
 const index = new URL('index.html', base).href
 self.addEventListener('install', event => event.waitUntil((async () => {
   const home = await fetch(index, {cache:'reload'})
@@ -45,6 +45,10 @@ self.addEventListener('fetch', event => {
   }
   if (request.method !== 'GET' || !request.url.startsWith(base)) return
   const path = request.url.slice(base.length).split('?')[0]
+  if (/^(?:assets\/)?voice\/[a-f0-9]+\.mp3$/.test(path)) {
+    event.respondWith(caches.match(request.url).then(hit=>hit || fetch(request)))
+    return
+  }
   // The illustration is optional and only requested when the CSS selects
   // a holiday. Cache the first successful request for this release, without
   // adding a seasonal download to every installation throughout the year.

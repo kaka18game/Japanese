@@ -6,3 +6,8 @@
 - Word Atlas contributors — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[Word Atlas](https://github.com/designfuchen/word-atlas/tree/707b475535483e45dacb65643fb7a13e445ac693/public/atlas/img) 插画部分直接选用，部分经 finnish-learn 提供。原图仅重命名并重新关联，分享与单文件版另制缩略图。符号卡使用设备字体显示 Unicode 字符。
 - 背景音乐及界面提示音由 Sound 生成，做了分段与转码。日语朗读沿用日语岛的设备语音和可选在线服务，没有附带芬兰语录音。
 - 2,802 张词卡的中文例句译文通过本地 [OPUS-MT 英中模型](https://huggingface.co/gaudi/opus-mt-en-zh-ctranslate2/tree/dcd22168f08b99dd34c62bc2195e31dc2f04e90b) 从英语译文生成，界面标为机译，未逐条人工校对。部分例句保留了 Tatoeba 句子编号。配图采用自动匹配，活用使用规则推导，均可能有偏差。
+
+## 日语例句和语音
+
+- [SudachiPy](https://github.com/WorksApplications/sudachi.rs) 与 [SudachiDict-core](https://github.com/WorksApplications/SudachiDict) 用于离线词形分析。SudachiDict 使用 UniDic 数据，见[词典授权说明](https://github.com/WorksApplications/SudachiDict/blob/develop/LEGAL)。应用包含分析结果，未分发完整引擎和词典。日语岛另外合并了常用表达、量词和动词词尾，并补充语境规则、释义和人工例解。词典释义沿用上文所列数据。
+- [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) 的日语音色 jf_alpha，使用 [ONNX Community 量化模型](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231)（Apache-2.0）和 [Misaki](https://github.com/hexgrad/misaki) 日语前端生成。应用包含合成片段和发音索引，模型参数由可选的 Python 服务首次启动时下载。音频是机器合成，可能有重音、停顿或多音字偏差。

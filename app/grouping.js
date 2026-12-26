@@ -164,7 +164,7 @@
   }
 
   /* ── speech: an audible difference between normal and slow ──── */
-  FI.SPEECH_RATE = { normal: 1, slow: 0.5 }
+  FI.SPEECH_RATE = { normal: 1, slow: 0.75 }
   FI.syllabify = text => String(text).match(/.[ゃゅょャュョぁぃぅぇぉァィゥェォ]?/gu) || []
   FI.kanaFold = text => String(text ?? '').normalize('NFKC').toLowerCase()
     .replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0)-96))

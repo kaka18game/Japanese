@@ -4,7 +4,7 @@ window.FI.createPronunciation = function ({ app, esc, t, th, toast, FAST }) {
   /* ── audio ──────────────────────────────────────────────────
      Pre-recorded clips win. An item may declare audio.path in the content
      pack (produced from the CSV columns). Clips go through HTMLAudioElement:
-     slow = playbackRate 0.5 with preservesPitch on, which is both genuinely
+     slow = playbackRate 0.75 with preservesPitch on, which is both genuinely
      slower and pitch-correct — unlike SpeechSynthesisUtterance.rate, which
      many engines clamp. Only items without a clip fall back to browser TTS;
      most devices have no ja-JP voice, so that fallback is called out in the
@@ -73,11 +73,11 @@ window.FI.createPronunciation = function ({ app, esc, t, th, toast, FAST }) {
     try { clipEl.pause(); clipEl.currentTime = 0 } catch { /* not loaded yet */ }
   }
   function japaneseVoice() {
-    return (window.speechSynthesis?.getVoices?.() ?? []).some((v) => /^ja/i.test(v.lang))
+    return !!FI.Voice.preferred()
   }
   /** Explicit warning instead of silently reading Japanese with a wrong voice. */
   function voiceHint(hasClip) {
-    if ((hasClip && !hasClip.startsWith('kana:')) || japaneseVoice() || !window.speechSynthesis) return ''
+    if ((hasClip && (!hasClip.startsWith('kana:') || FI.Voice.url(hasClip.slice(5)))) || japaneseVoice() || !window.speechSynthesis) return ''
     return `<p class="hintline">${th('audio.voiceWarning')}</p>`
   }
   const readings = new Map([...window.FI_DATA.pack.words].reverse().map(w=>[w.lemma,w.reading]))
@@ -88,8 +88,8 @@ window.FI.createPronunciation = function ({ app, esc, t, th, toast, FAST }) {
       const u = new SpeechSynthesisUtterance(text)
       u.lang = 'ja-JP'
       u.rate = slow ? FI.SPEECH_RATE.slow : FI.SPEECH_RATE.normal
-      u.pitch = slow ? 0.95 : 1
-      const voice = (window.speechSynthesis.getVoices?.() ?? []).find((v) => /^ja/i.test(v.lang))
+      u.pitch = 1
+      const voice = FI.Voice.preferred()
       if (voice) u.voice = voice
       u.onstart = onStart
       u.onend = () => onDone?.()
@@ -135,8 +135,16 @@ window.FI.createPronunciation = function ({ app, esc, t, th, toast, FAST }) {
     if (kana) audioPath = null
     const spoken = kana || readings.get(text) || text
     const currentClip = () => !fired && !usingFallback && token === playToken
+    let triedBackup = false
     const fallback = () => {
       if (paused || !currentClip()) return
+      if (!triedBackup && audioPath && !audioPath.startsWith('https:') && !japaneseVoice() &&
+          navigator.onLine && FI.Island.online() && !FAST && clipEl) {
+        triedBackup=true
+        clipEl.src=FI.Island.voiceURL(spoken)
+        begin()
+        return
+      }
       usingFallback = true
       mark('loading')
       ttsSpeak(spoken, slow, () => mark('playing'), done)
@@ -150,6 +158,7 @@ window.FI.createPronunciation = function ({ app, esc, t, th, toast, FAST }) {
         clipEl.play()?.catch?.(() => { if (id === attempt) fallback() })
       } catch { fallback() }
     }
+    if (!audioPath && !FAST) audioPath = FI.Voice.url(spoken)
     if (!audioPath && !japaneseVoice() && (navigator.onLine || navigator.serviceWorker?.controller) && !FAST && FI.Island.online()) {
       audioPath = FI.Island.voiceURL(spoken)
     }

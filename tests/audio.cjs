@@ -13,7 +13,7 @@ const path=require('node:path')
     const page=await context.newPage()
     await page.setViewportSize({width:390,height:844})
     page.on('pageerror',e=>console.error(e.message))
-    await page.addInitScript(()=>{window.FI_FAST_TEST=true})
+    await page.addInitScript(()=>{window.FI_FAST_TEST=true;localStorage.setItem('nihongo-voice','device')})
     await page.goto(process.env.TEST_URL||'http://127.0.0.1:4173/')
     const readings=await page.evaluate(()=>{
       const spoken=[]

@@ -2710,3 +2710,26 @@ kbd{border:var(--stroke);border-bottom-width:2px;border-radius:6px;background:va
 .kana-grid small{font-size:13px;color:var(--muted)}
 [data-known][aria-pressed=true]{color:var(--teal);background:var(--teal-soft)}
 @media(max-width:600px){.ja-tools{display:grid;grid-template-columns:1fr 1fr}.ja-tools button{min-width:0}}
+
+/* Segments wrap between study units, preserving the original punctuation. */
+.ja-unit{appearance:none;color:inherit;background:transparent;border:none;border-bottom:1px dashed var(--muted);border-radius:3px;display:inline-block;font:inherit;line-height:1.65;min-height:30px;padding:1px 3px;margin:2px 1px;vertical-align:baseline;max-width:100%;cursor:pointer}
+.ja-unit:hover,.ja-unit:focus-visible,.ja-unit.ex-word{background:var(--blue-soft);color:var(--blue);border-color:var(--blue)}
+.ja-unit.selected{background:var(--blue);color:var(--surface);border-color:transparent}
+.ja-hint{color:var(--teal);font-size:.8rem;font-weight:600}
+.ja-phrase{font-size:clamp(18px,4vw,22px);font-weight:500;line-height:1.95;margin-bottom:6px}
+.ja-definition{margin:16px 0 12px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);overflow-wrap:anywhere}
+.ja-definition .btn{margin-left:6px}
+.ja-definition p{margin:6px 0}
+.ja-lead,.ja-steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ja-lead{margin-bottom:8px;color:var(--muted)}
+.ja-lead b{font-size:23px;color:var(--text)}
+.ja-lead button{margin-inline-start:auto}
+.ja-steps{justify-content:space-between}
+.ja-steps .btn{min-height:40px;padding-inline:10px}
+.ja-point{border-left:3px solid var(--teal);padding:5px 12px;font-size:.94rem}
+.ja-point b{color:var(--teal)}
+.ja-kept{display:block;width:100%;padding:12px 6px;color:var(--text);font:inherit;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer}
+.ja-kept b{color:var(--blue)}
+@media(max-width:600px){.ja-tools button:last-child{grid-column:1/-1}.ja-inspect .ja-content{padding:12px}.ja-steps{gap:4px}.ja-steps .btn{padding-inline:7px}}
+.ja-audio-select{border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:16px}
+.ja-audio-select select{display:block;margin:8px 0 12px;width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:10px;font:inherit}

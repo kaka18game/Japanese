@@ -6,7 +6,7 @@
   const key = id => 'nihongo-island:' + root + 'audio:' + id
   const pending = new Set()
   function files(text) {
-    return [...new Set(text.lines.flatMap(line => [line.text,line.spoken]).filter(Boolean).map(FI.Island.voiceURL))]
+    return [...new Set(text.lines.flatMap(line => [line.text,line.spoken]).filter(Boolean).map(t=>new URL(FI.Voice.url(t)||FI.Island.voiceURL(t),root).href))]
   }
   // Opaque responses may contain an error page. Ask the decoder to check
   // the cached response before marking a chapter complete.

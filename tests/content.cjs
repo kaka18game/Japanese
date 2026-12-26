@@ -71,3 +71,30 @@ for(const level of FI.JLPT){
   }
 }
 console.log('Validated',ids.length,'items,',groups.groups.length,'groups,',tested,'spelling prompts, readers and game variants')
+
+for (const name of ['segments','voice-index','voice-pack'])require('../app/'+name)
+const phonemes=require('../data/phonemes.json')
+const lines=Object.keys(JA_SEGMENTS)
+for(const w of pack.words){
+  assert.ok(JA_SEGMENTS[w.example.fi],w.example.fi)
+  assert.ok(JA_VOICE_IDS[w.reading],w.lemma)
+}
+for(const g of JA_GRAMMAR)for(const e of g.examples||[])assert.ok(JA_SEGMENTS[e.ja])
+for(const text of lines){
+  const units=JA_SEGMENTS[text]
+  assert.equal(units.map(u=>u[0]).join(''),text)
+  assert.ok(JA_VOICE_IDS[text],text)
+  for(const [s,r,base,pos,meaning,kana] of units){
+    if(!r)continue
+    assert.ok(JA_VOICE_IDS[r]&&JA_VOICE_IDS[kana],s+' '+base)
+    assert.ok(meaning||['助词','助动词'].includes(pos),s)
+  }
+}
+for(const id of Object.values(JA_VOICE_IDS))assert.ok(phonemes[id]?.length)
+for(const id of JA_VOICE_PACK)assert.ok(fs.statSync('assets/voice/'+id+'.mp3').size>400)
+assert.deepEqual(JA_SEGMENTS['水を一杯ください。'].map(u=>u[0]),['水','を','一杯','ください','。'])
+assert.equal(JA_SEGMENTS['この店は何時までですか。'].find(u=>u[0]==='何時')[1],'なんじ')
+assert.equal(JA_SEGMENTS['毎朝、牛乳を飲みます。'][4][2],'飲む')
+assert.equal(JA_SEGMENTS['このかばんは高いです。'][3][4],'贵，价格高')
+assert.equal(JA_SEGMENTS['猫が寝ています。'][2][2],'寝る')
+console.log('Verified',lines.length,'segmented lines and',JA_VOICE_PACK.length,'bundled audio files')

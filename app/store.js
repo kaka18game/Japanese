@@ -845,6 +845,11 @@
     if (data.library != null && (!isRecord(data.library) || (data.library.read != null && (!isRecord(data.library.read) || unsafeKey(data.library.read))))) {
       return fail('import.err.invalid', '阅读进度格式无效')
     }
+    const exampleWords=data.library?.exampleWords
+    if (exampleWords!=null && (!isRecord(exampleWords) || unsafeKey(exampleWords) ||
+        Object.keys(exampleWords).length>50000 || Object.entries(exampleWords).some(([k,v])=>k.length>1000 || v!==true))) {
+      return fail('import.err.invalid','例句本格式无效')
+    }
     const known = data.library?.known
     if ((known != null && (!isRecord(known) || unsafeKey(known) || Object.keys(known).length > 10000 ||
           Object.values(known).some(value => typeof value !== 'boolean'))) ||
@@ -935,6 +940,7 @@
     // date after combining devices could suppress the next backup reminder.
     state.lastExportedAt = null
     const data = file.data
+    state.library.exampleWords = { ...state.library.exampleWords, ...data.library?.exampleWords }
     state.library.known = { ...state.library.known, ...data.library?.known }
     for (const [id, g] of Object.entries(wholeStarGroups(data))) {
       const local = state.groups[id]

@@ -300,9 +300,8 @@
       indexChapter(chapterOf(ctx.text.id))
       const at = note ? ctx.line.text.indexOf(note.anchor) : -1
       const fi = ctx.line.text
-      const sentence = at < 0 ? esc(fi) : esc(fi.slice(0,at))+'<strong>'+esc(note.anchor)+'</strong>'+esc(fi.slice(at+note.anchor.length))
       showModal(`<div class="lib-pop"><div class="info-head"><h3>${bilingual('句子解析','Sentence notes')} · ${ctx.i+1}</h3>${close()}</div>
-        <p lang="ja">${sentence}</p>${gloss(ctx.line.translation)}
+        <p lang="ja">${FI.Examples.mark(fi,note?.anchor)}</p><small class="ja-hint">${bilingual("点词看解析","Tap any word")}</small>${gloss(ctx.line.translation)}
         ${at < 0 ? '' : `<p class="coach-note">${esc(note[prefs().uiLang])}</p>`}
         <div class="actions"><button class="btn" data-modal="lib-example" data-id="${id}">${FI.icon('speaker')}${th('lib.line.play')}</button>
         <button class="btn" data-modal="lib-mark" data-id="${id}" aria-pressed="${!!marked}">${FI.icon('bookmark')}
