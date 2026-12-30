@@ -324,7 +324,7 @@
           <a class="btn sm" href="app/data.js" download>${FI.icon('download')}<span>${th('about.download.pack')}</span></a>
         </div>
       </div>
-      <p class="tip">${th('about.credits')} · <a href="CREDITS.md">OpenJLPT / Kotoba / SisuMind</a></p>
+      <p class="tip">${th('about.credits')} · <a href="CREDITS.md">OpenJLPT / Kotoba / SisuMind / VOICEVOX Nemo</a></p>
       <div class="actions">
         <a class="btn primary" href="${REPO}" target="_blank" rel="noopener noreferrer">${FI.icon('external')}<span>${th('about.open')}</span></a>
         <button class="btn ghost" data-shell="modal-close">${th('common.close')}</button>

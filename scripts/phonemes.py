@@ -13,7 +13,7 @@ const all=[...words.flatMap(w=>[w.reading,w.lemma+'|'+w.reading]),...Object.keys
 ...Object.values(JA_SEGMENTS).flatMap(row=>row.flatMap(w=>w[1]?[w[1],w[5],w[0]+'|'+w[1],w[2]+'|'+w[5]]:[]))]
 console.log(JSON.stringify([...new Set(all.filter(Boolean))]))"""]))
 # Dictionary accent numbers are one-based downsteps. Zero is unaccented.
-accents={'飴':0,'雨':1,'橋':2,'箸':1,'端':0,'紙':2,'髪':2,'神':1,'水':0,'牛乳':0,
+accents={'いいえ':3,'飴':0,'雨':1,'橋':2,'箸':1,'端':0,'紙':2,'髪':2,'神':1,'水':0,'牛乳':0,
          '毎朝':1,'今日':1,'飲む':1,'買う':0,'帰る':1,'東京':0,'京都':1,'日本語':0}
 def hira(k):
  return ''.join(chr(ord(c)-96) if 'ァ'<=c<='ヶ' else c for c in k.replace('’',''))
@@ -63,8 +63,8 @@ def convert(key):
   base=max(196,222-phrase*6)
   contour=[]
   for j,m in enumerate(units):
-   # An initial long, nasal or geminate mora stays with its predecessor.
-   high=(j==0 and (drop==1 or len(units)>1 and units[1] in 'んーっ')) or (j>0 and (drop==0 or j<drop))
+   # Lexical notation records the underlying downstep. Realizations vary in context.
+   high=(j==0 and drop==1) or (j>0 and (drop==0 or j<drop))
    contour.append('H' if high else 'L')
    f=base+(57 if high else 0)-min(11,j*2)
    if end and j==len(units)-1 and not reading:
@@ -74,15 +74,39 @@ def convert(key):
  if not codes:
   codes=[vocab[c] for c in g(reading or spoken)[0] if c in vocab]
   hz=[235]*len(codes)
- return [codes,[hz[0] if hz else 220,*hz,hz[-1] if hz else 215]],' '.join(pattern)
+ # Export exact kana and the accent boundary independently of the legacy IPA.
+ native=[]
+ for units,drop in phrases:
+  if not units:continue
+  syllables=[''.join(chr(ord(c)+96) if 'ぁ'<=c<='ゖ' else c for c in m) for m in units]
+  syllables[min(drop or len(units),len(units))-1]+="'"
+  native.append(''.join(syllables))
+ return [codes,[hz[0] if hz else 220,*hz,hz[-1] if hz else 215]],' '.join(pattern),'/'.join(native)
 if __name__=='__main__':
- mapping={};ids={};patterns={}
+ from nemo import sentence,digest,TEACHER
+ roles=json.loads(subprocess.check_output(['node','-e',"""
+global.window=global;require('./app/library')
+const rows=FI_LIBRARY.chapters.flatMap(c=>c.texts[0].lines.flatMap(l=>[l.text,l.spoken].filter(Boolean).map(t=>[t,l.speaker])))
+if(new Set(rows.map(r=>r[0])).size!==rows.length)throw Error('Resolve duplicate lines before assigning speakers')
+console.log(JSON.stringify(Object.fromEntries(rows)))"""]))
+ mapping={};ids={};patterns={};nemo={};nids={}
  for t in keys:
-  seq,pattern=convert(t)
+  seq,pattern,native=convert(t)
+  surface,_,reading=t.partition('|')
+  if reading or re.fullmatch('[ぁ-ゖァ-ヶー]+',t):
+   reading=reading or t
+   if reading=='いいえ':spec=[[TEACHER,'いいえ','LHH']]
+   elif native and re.fullmatch("[ァ-ヶー'/]+",native):spec=[[TEACHER,reading,pattern,native]]
+   else:spec=[[TEACHER,reading,pattern]]
+  else:spec=sentence(t,roles.get(t,''))
+  ncode=digest(spec)
+  nids[t]=ncode;nemo[ncode]=spec
   if not 0<len(seq[0])<500:raise ValueError(t)
   code=hashlib.sha256(('accent2'+str(seq)).encode()).hexdigest()[:16]
   ids[code]=seq;mapping[t]=code
   if '|' in t:patterns[t]=pattern
+ Path('data/nemo.json').write_text(json.dumps(nemo,ensure_ascii=False,separators=(',',':')))
+ Path('data/nemo-index.json').write_text(json.dumps(nids,ensure_ascii=False,separators=(',',':')))
  Path('data/phonemes.json').write_text(json.dumps(ids,separators=(',',':')))
  Path('app/voice-index.js').write_text('window.JA_VOICE_IDS='+json.dumps(mapping,ensure_ascii=False,separators=(',',':'))+';\nwindow.JA_PITCH='+json.dumps(patterns,ensure_ascii=False,separators=(',',':'))+';\n')
  print(len(ids),'recordings for',len(keys),'keys')

@@ -10,4 +10,6 @@
 ## 日语例句和语音
 
 - [SudachiPy](https://github.com/WorksApplications/sudachi.rs) 与 [SudachiDict-core](https://github.com/WorksApplications/SudachiDict) 用于离线词形分析。SudachiDict 使用 UniDic 数据，见[词典授权说明](https://github.com/WorksApplications/SudachiDict/blob/develop/LEGAL)。应用包含分析结果，未分发完整引擎和词典。日语岛另外合并了常用表达、量词和动词词尾，并补充语境规则、释义和人工例解。词典释义沿用上文所列数据。
-- [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) 的日语音色 jf_alpha，使用 [ONNX Community 量化模型](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231)（Apache-2.0）和 [Misaki](https://github.com/hexgrad/misaki) 日语前端生成。东京式重音和音调短语由 [pyopenjtalk-plus](https://github.com/tsukumijima/pyopenjtalk-plus) 与日语岛规则推断，按模型预测的音素时长调整基频。应用包含合成片段和发音索引，模型参数由可选的 Python 服务首次启动时下载。音频是机器合成，可能有重音、停顿或多音字偏差。
+- 内置语音与分角色合成服务使用 **VOICEVOX Nemo**，通过 [VOICEVOX Core 0.17.2](https://github.com/VOICEVOX/voicevox_core) 和[官方模型 n0.vvm 0.18.0](https://github.com/VOICEVOX/voicevox_vvm/blob/main/README.md) 在本地生成。仓库包含合成音频与索引，模型另行下载。使用、发布或转授权这些音频时请标注「VOICEVOX Nemo」，遵守[官方使用条款](https://voicevox.hiroshiba.jp/nemo/term/)，并要求后续使用者遵守其中第 3、4 项。上述学习数据许可不涵盖合成音频。
+- 读音、重音与短语边界由 Open JTalk、[pyopenjtalk-plus](https://github.com/tsukumijima/pyopenjtalk-plus) 和日语岛规则共同推断，可能有重音、停顿或多音字偏差。
+- 另可使用 [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) 的 jf_alpha 音色补充未内置的语音。此选项使用 [ONNX Community 量化模型](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231)（Apache-2.0）和 [Misaki](https://github.com/hexgrad/misaki) 日语前端，模型参数由可选的 Python 服务首次启动时下载。

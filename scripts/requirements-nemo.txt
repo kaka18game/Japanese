@@ -1,0 +1,5 @@
+numpy>=1.26,<3
+lameenc>=1.7,<2
+pydantic>=2.8,<3
+pyopenjtalk-plus==0.4.1.post11
+voicevox-core @ https://github.com/VOICEVOX/voicevox_core/releases/download/0.17.2/voicevox_core-0.17.2-cp310-abi3-manylinux_2_34_x86_64.whl#sha256=5b0572eee618879a5f9783415e164e27fa7ba76754b6dd008c247644c9b4cb12

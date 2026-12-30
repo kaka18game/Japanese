@@ -1,4 +1,4 @@
-"""Serve the static site with optional Kokoro Japanese speech for known course items."""
+"""Serve the static site with optional VOICEVOX Nemo or Kokoro speech for known course items."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -72,6 +72,17 @@ class Voice:
             temp.replace(filename)
             return data
 
+class NemoVoice:
+    def __init__(self,folder):
+        from nemo import Engine
+        self.engine=Engine(folder)
+        self.tokens=json.loads((ROOT/'data/nemo.json').read_text())
+        self.lock=Lock()
+
+    def render(self,code):
+        with self.lock:
+            return self.engine.render(self.tokens[code])
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):
         super().__init__(*args,directory=str(ROOT),**kwargs)
@@ -94,7 +105,8 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_error(503)
             mime='audio/mpeg'
         elif path in ['/','/index.html']:
-            data=(ROOT/'index.html').read_bytes().replace(b'<html ',b'<html data-kokoro="1" ',1)
+            engine=b'nemo' if isinstance(voice,NemoVoice) else b'kokoro'
+            data=(ROOT/'index.html').read_bytes().replace(b'<html ',b'<html data-'+engine+b'="1" ',1)
             mime='text/html;charset=utf-8'
         else:
             return super().send_head()
@@ -111,7 +123,8 @@ if __name__=='__main__':
     parser.add_argument('--bind',default='127.0.0.1')
     parser.add_argument('--port',default=3000,type=int)
     parser.add_argument('--model-dir',default=Path.home()/'.cache/japanese-island',type=Path)
+    parser.add_argument('--nemo-dir',type=Path,help='VOICEVOX Nemo models installed by setup_nemo.py')
     args=parser.parse_args()
-    voice=Voice(args.model_dir)
+    voice=NemoVoice(args.nemo_dir) if args.nemo_dir else Voice(args.model_dir)
     print(f'Japanese Island at http://{args.bind}:{args.port}',flush=True)
     ThreadingHTTPServer((args.bind,args.port),Handler).serve_forever()

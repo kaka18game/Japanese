@@ -4,14 +4,16 @@
 
 ## 京都篇
 
-- 在「今日 → 日语工具」选择「自然朗读 · Kokoro 优先」，点「雨、飴、箸、橋」比较东京式高低重音。雨和箸是高低，飴和橋是低高。注意比较两拍的音高，而非音量。单独读的词和连在句子里读的词，音高不一定相同。
+- 在「今日 → 日语工具」选择「自然朗读 · 分角色」，点「京都站 · 两人对话」听蓮提问、春回答。京都篇使用 9 种音色，旁白单独配音，站员和司机共用一种声音。切换到系统声音会改用单一音色，内置对比示范仍保留原声。
+- 在「两拍和三拍」先听「家（い・え）」和「いいえ（い・い・え）」。后者的「い」持续两拍，第三拍换成「え」。用 0.75 倍速跟读，再回到原速。展开下方的对比练习，还能听「おばさん／おばあさん」「ビル／ビール」「きて／きって」。
+- 点「雨、飴、箸、橋」比较东京式高低重音。雨和箸是高低，飴和橋是低高。注意比较两拍的音高，而非音量。单独读的词和连在句子里读的词，音高不一定相同。
 - 在「文库」打开《鴨川の風鈴》。九章故事从京都站出发，经过锦市场、东山工坊，最后来到鸭川。试试在第一章直接点「春」或「中央口」，再切到「日常口语」听另一种说法。全书 175 行和 104 条口语变体均有随附音频。
 - 在「我的 → 设置 → 背景音乐」试听九首纯音乐。点曲名保存选择，使用开关播放。新配乐为《鸭川琴音》《喫茶店午後》《江之电车窗》《夏夜花火》。
 - 旧书的阅读位置、收藏和题目成绩只对应旧内容，不会套用到京都篇。课程分组与旅行天数沿用原记录。换文件或网址前建议导出进度备份。
 
 ## 先听，再拆一句
 
-1. 在「今日 → 日语工具 → 朗读声音」选择「自然朗读 · Kokoro 优先」，点「试听」或「慢速试听」。也可选择设备提供的日语声音进行比较。慢速为 0.75 倍。系统音色列表随设备而异。
+1. 在「今日 → 日语工具 → 朗读声音」选择「自然朗读 · 分角色」，点「试听」或「慢速试听」。也可选择设备提供的日语声音进行比较。慢速为 0.75 倍。系统音色列表随设备而异。
 2. 打开 N5 第 1 组的「牛乳」，听一遍「毎朝、牛乳を飲みます」。点「飲みます」查看读音のみます、原形飲む及构成飲み＋ます。五段动词把词尾む换成み，再接ます。毎朝说明这是习惯，整句就是“我每天早上喝牛奶”。
 3. 点「を」看它如何标出动作对象。可以替换成「毎朝、お茶を飲みます」。先自己读，再回到例句里听原句，留意助词を读お。
 4. 点「收藏到例句本」，以后从「今日 → 例句本」回到原句。试着不看翻译复述原句，并换掉一个名词再说一遍。语法例句、句子学习卡和文库的句子解析窗口也可点词。
@@ -45,19 +47,22 @@
 
 - 课程使用 JLPT N5、N4、N3。拼写以假名为主，语法练习改为助词和日语动词活用。对应等级、题数和成就总数不同。文库采用原创京都故事。旅行护照包含从东京到札幌的 36 个日本目的地。音乐和音效另行制作。
 - 2,406 张词卡匹配了 Word Atlas 插画，其余 557 张使用符号提示。配图和规则生成的活用可能有误。2,802 张词卡的例句中文由英语机译，已标注，未逐条人工校对。
-- 朗读默认优先用 Kokoro 日语合成语音。单文件版和普通静态网页内置 659 条音频，覆盖前 160 张词卡及其例句、部分句中词、句子组和京都篇全文。重音标记与音高变化采用词典与规则估算，未经过母语者逐条审听。其余发音使用设备日语或允许的在线备选。单文件版不支持按章缓存。在线语音可在「今日 → 日语工具」关闭。合成版服务接收课程条目的编号，Google 备用朗读和部分章节下载会发送对应日语文本。在线系统音色还会受设备厂商的服务条款约束。
+- 朗读默认优先使用 VOICEVOX Nemo 合成语音。单文件版和普通静态网页内置 704 条音频，覆盖前 160 张词卡及其例句、部分句中词、句子组、16 条引号内双人问答和京都篇全文。重音标记与音高变化采用词典与规则估算，未经过母语者逐条审听。其余发音使用设备日语或允许的在线备选。单文件版不支持按章缓存。在线语音可在「今日 → 日语工具」关闭。合成版服务接收课程条目的编号，Google 备用朗读和部分章节下载会发送对应日语文本。在线系统音色还会受设备厂商的服务条款约束。
 - 个人学习记录不上传到项目服务器。旧版网页保留原有的在线词库和语音请求。授权、素材与数据来源见 [CREDITS.md](CREDITS.md) 和 [MIT 许可](LICENSE.finnish-learn)。
 
 ## 在本机使用完整语音服务
 
-安装 Python 3.12，解压源码后在项目目录运行以下命令。首次启动会从 Hugging Face 获取约 93 MB 的模型与音色文件并验证校验值。朗读时仅合成已收录的课程材料，生成结果在本机缓存。
+直接打开单文件版就能听内置语音。要让其余课程条目也能按需生成 VOICEVOX Nemo 语音，可在 Linux x86_64（glibc 2.34 或更高版本，Python 3.12）中进入项目目录，使用独立的 Python 环境运行以下命令。安装程序会从官方仓库下载模型和运行库并核对校验值。请遵守 [VOICEVOX Nemo 使用条款](https://voicevox.hiroshiba.jp/nemo/term/)。
 
 ```sh
-python3 -m pip install -r scripts/requirements-voice.txt
-python3 scripts/voice_server.py
+python3 -m pip install -r scripts/requirements-nemo.txt
+python3 scripts/setup_nemo.py "$HOME/.cache/japanese-island/nemo"
+python3 scripts/voice_server.py --nemo-dir "$HOME/.cache/japanese-island/nemo"
 ```
 
-打开 <http://127.0.0.1:3000/>。第一次合成较长的句子可能需等待几秒。模型及缓存默认放在用户目录的 `.cache/japanese-island` 下。使用此模式无需另外启动静态服务器。
+打开 <http://127.0.0.1:3000/>。服务只接受已收录的课程条目编号，首次合成较长的句子可能要等几秒。结果缓存在模型目录下，无需另开静态服务器。
+
+如果只需要 Kokoro 为未内置的条目补充单声朗读，也可另用 `python3 -m pip install -r scripts/requirements-voice.txt` 和 `python3 scripts/voice_server.py`。首次启动会从 Hugging Face 获取约 93 MB 的模型及音色文件并核对校验值。
 
 ## 构建与检查
 
@@ -86,4 +91,6 @@ TEST_URL=http://127.0.0.1:3000/日语岛_N3.html node tests/flow.cjs
 
 日常使用不需要以下操作。京都篇的故事、问题、替换例句保存在 data/kyoto。修改后先运行 `node scripts/kyoto.cjs --prepare` 写入新句，再用 SudachiPy 0.7 和 sudachidict_core 运行 `python3 scripts/analyze.py 词典目录 final.json`。词典目录包含 kotoba-jlpt 的 n1.json 到 n5.json，final.json 来自 Japanese-Chinese-thesaurus。额外释义保存在 data/example-glosses.txt。
 
-分词完成后运行 `node scripts/kyoto.cjs`，按原形和读音重新关联生词与题目。再用 Misaki 0.9.4、pyopenjtalk-plus 0.4.1.post11、fugashi、unidic-lite、jaconv 和 mojimoji 运行 `python3 scripts/phonemes.py 模型目录`。目录里还需放入 hexgrad/Kokoro-82M 的 config.json。运行 `python3 scripts/pack_voice.py 模型目录` 后，按 app/voice-pack.js 清理不再使用的片段，重新生成单文件版并测试。修改合成模型或音高混合算法时须同步更新缓存版本。安装 numpy、soundfile 和 praat-parselmouth 后可运行 `python3 tests/pitch.py` 核对四条实际音频的基频走向。
+分词完成后运行 `node scripts/kyoto.cjs`，按原形和读音重新关联生词与题目。再用 Misaki 0.9.4、pyopenjtalk-plus 0.4.1.post11、fugashi、unidic-lite、jaconv、mojimoji、numpy 和 lameenc 运行 `python3 scripts/phonemes.py Kokoro词表目录`。目录里还需放入 hexgrad/Kokoro-82M 的 config.json。此步骤同时生成 Nemo 和 Kokoro 的索引。
+
+安装好 Nemo 后运行 `python3 scripts/pack_voice.py Nemo模型目录 --jobs 2`。脚本同步内置音频和网页索引，把旧音频移到模型目录下的 retired 文件夹。修改合成算法时须同步更新 scripts/nemo.py 中的缓存版本。重新生成单文件版并测试。安装 numpy、soundfile 和 praat-parselmouth 后可运行 `python3 tests/pitch.py` 核对实际 MP3 的基频走向、长音时长与两人问答的音高差异。

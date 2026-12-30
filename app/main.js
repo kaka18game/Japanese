@@ -3217,6 +3217,7 @@
         <p class="ipa">${esc(item.ipa)}${FI.Voice.pitch(item.lemma,item.reading,uiLang()==='en')}${speechButton(item.lemma, FI.itemAudio(item), 'audio.word')}</p>
         <div class="badges"><span class="badge blue">${esc(item.cefr)}</span><span class="badge">${esc(FI.posText(item, uiLang()))}</span>${verbBadge}</div>
         <div class="gloss-box">${meaningLines(s.zh, s.en)}</div>
+        ${item.lemma==='いいえ'?`<p class="tip"><b lang="ja">い・い・え</b>　${FI.Voice.timingHint(uiLang()==='en')}</p>`:''}
         ${exampleBlock(item.example,item)}
         ${wordGrammar(item)}
         ${FI.Island.knownButton(item.id,uiLang())}
@@ -3839,7 +3840,7 @@
       <section class="card"><div class="card-title"><h3>${th('me.progress.title')}</h3></div>${progressByLevel()}${stageLink()}</section>${progress.path(state)}</div>`
     else renderLearn()
     tagJapanese(app)
-    FI.Island.bind(app,{state, speak, stopSound, lang:uiLang(), esc, render})
+    FI.Island.bind(app,{state, speak, play, stopSound, lang:uiLang(), esc, render})
     syncVoice()
     SHELL?.setActive(TAB_OF_VIEW[view] ?? 'today')
     const focus = FOCUS_VIEWS.includes(view)

@@ -16,12 +16,12 @@ const url=process.env.TEST_URL||'http://127.0.0.1:3000/'
   }
   try{
     await p.addInitScript(()=>{
-      window.FI_FAST_TEST=true
+      window.FI_SKIP_INTRO=true
       window.testAudio=[]
       window.Audio=class extends Audio {
         constructor(...a){
           super(...a)
-          this.addEventListener('playing',()=>testAudio.push([this.dataset.id,this.currentSrc.slice(0,48)]))
+          this.addEventListener('playing',()=>testAudio.push([this.dataset.id,this.currentSrc,this.playbackRate]))
         }
       }
     })
@@ -31,6 +31,26 @@ const url=process.env.TEST_URL||'http://127.0.0.1:3000/'
     await click('[data-ja=tools]')
     assert.equal(await p.locator('[data-accent]').count(),4)
     await shot('accent')
+    const demo=async(selector,expected)=>{
+      await p.evaluate(()=>{window.testAudio=[]})
+      await p.locator(selector).click()
+      await p.waitForFunction(n=>testAudio.length>=n,expected.length,{timeout:15000})
+      const played=await p.evaluate(()=>testAudio.map(([id,uri,rate])=>[uri,rate]))
+      const want=await p.evaluate(items=>items.map(([key,rate])=>{
+        const path='assets/voice/'+JA_NEMO_IDS[key]+'.mp3'
+        return [(window.FI_MEDIA?.[path]||new URL(path,document.baseURI).href),rate]
+      }),expected)
+      assert.deepEqual(played,want)
+    }
+    await demo('[data-rhythm="家"]',[['家|いえ',1]])
+    await demo('[data-rhythm="いいえ"]:not([data-slow])',[['いいえ|いいえ',1]])
+    await demo('[data-rhythm][data-slow]',[['いいえ|いいえ',.75]])
+    await demo('[data-exchange]',[['大阪から来ましたか。',1],['いいえ、東京から来ました。',1]])
+    await p.locator('.ja-more-beats summary').click()
+    for(const key of await p.locator('[data-example-audio]').evaluateAll(bs=>bs.map(b=>b.dataset.exampleAudio))){
+      await demo('[data-example-audio="'+key+'"]',[[key,1]])
+    }
+    await p.evaluate(()=>{window.testAudio=[]})
     await p.locator('.ja-audio-select select').selectOption('device')
     for(const [i,word] of ['雨','飴','箸','橋'].entries()){
       await p.locator('[data-accent="'+word+'"]').click()
@@ -49,7 +69,7 @@ const url=process.env.TEST_URL||'http://127.0.0.1:3000/'
       const chapters=FI_LIBRARY.chapters
       const end=chapters.at(-1).texts[0].lines.at(-1).text
       const casual=chapters[0].texts[0].lines.find(l=>l.spoken).spoken
-      for(const line of [casual,end]){
+      for(const line of [casual,end,'「宿題はもうしましたか。」「いいえ、まだしていません。」']){
         if(!FI.Voice.url(line)||!await new Promise(resolve=>play(line,'normal',null,resolve)))return 0
       }
       return new Set(ids).size
@@ -60,6 +80,11 @@ const url=process.env.TEST_URL||'http://127.0.0.1:3000/'
     await shot('kyoto')
     await click('[data-act=lib-start]')
     await shot('reader')
+    // Confirm the reader itself selects the same clips as the listening lab.
+    for(const text of ['大阪から来ましたか。','いいえ、東京から来ました。']){
+      const i=await p.evaluate(t=>FI_LIBRARY.chapters[0].texts[0].lines.findIndex(l=>l.text===t),text)
+      await demo('[data-act="lib-line-play"][data-i="'+i+'"]',[[text,1]])
+    }
     await click('.lib-line button[data-study]:text-is("春")')
     assert.match(await p.locator('.ja-inspect[open] .ja-definition').innerText(),/人名/)
     await click('[data-dismiss]')
@@ -82,7 +107,7 @@ const url=process.env.TEST_URL||'http://127.0.0.1:3000/'
     await shot('japan')
     assert.ok((await p.locator('body').innerText()).includes('东京'))
     assert.deepEqual(errors,[])
-    console.log('Passed Tokyo pitch pairs, Kyoto word study, all four music previews and Japan passport')
+    console.log('Passed dialogue and timing playback, Tokyo pitch pairs, Kyoto word study, all four music previews and Japan passport')
   }catch(e){
     console.error(errors,(await p.locator('body').innerText()).slice(-250))
     console.error(e.message.slice(0,310))

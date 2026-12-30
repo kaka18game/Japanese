@@ -108,6 +108,12 @@ assert.equal(pack.sentences.filter(s=>japaneseLines.has(s.fiText)).length,164)
 const story=JSON.stringify([FI_LIBRARY,pack.sentences,pack.words.map(w=>w.example),JA_GRAMMAR])
 assert.ok(!/フィンランド|ヘルシンキ|芬兰|赫尔辛基|Finland|Helsinki|四つ目のカップ/i.test(story))
 for (const [line,surface,reading] of [
+  ['あしたは一日中ひまです。','一日中','いちにちじゅう'],
+  ['一昨日、彼は学校を休んだかもしれない。','一昨日','おととい'],
+  ['富士山に登るなら上着が必要です。','富士山','ふじさん'],
+  ['この箱にはリンゴが五つ入っている。','箱','はこ'],
+  ['金がなくなる頃にはもうひと月ある。','金','かね'],
+  ['金より銀の指輪の方が好きです。','金','きん'],
   ['七月の京都は暑いです。','七月','しちがつ'],
   ['うん、七条で降りるよ。','七条','しちじょう'],
   ['すみません、中央口はどこですか。','中央口','ちゅうおうぐち'],
@@ -132,8 +138,39 @@ for(const id of FI.BGM_TRACK_IDS){
   assert.ok(FI.BGM_I18N.en[id].name)
 }
 const packed=new Set(JA_VOICE_PACK)
-for(const t of [...chapterLines.flatMap(l=>[l.text,l.spoken]),...pack.sentences.map(s=>s.fiText)].filter(Boolean)){
-  assert.ok(packed.has(JA_VOICE_IDS[t]),t)
+const specs=require('../data/nemo.json')
+const index=require('../data/nemo-index.json')
+assert.equal(Object.keys(index).length,Object.keys(JA_NEMO_IDS).length)
+for(const [key,id] of Object.entries(index)){
+  assert.equal(JA_NEMO_IDS[key],id,key)
+  assert.ok(specs[id]?.length,key)
 }
+for(const key of Object.keys(JA_VOICE_IDS))assert.ok(index[key],key)
+const cast={'春':10005,'蓮':10001,'祖母':10003,'店員':10007,'美咲':10004,
+  '駅員':10000,'職人':10002,'運転手':10000,'子ども':10008,'':10006}
+function bundled(t){
+  assert.ok(packed.has(index[t]),t)
+  return specs[index[t]]
+}
+for(const l of chapterLines){
+  for(const t of [l.text,l.spoken].filter(Boolean))assert.equal(bundled(t)[0][0],cast[l.speaker],t)
+}
+for(const s of pack.sentences)bundled(s.fiText)
+for(const w of pack.words.slice(0,160)){
+  bundled(w.lemma+'|'+w.reading)
+  bundled(w.example.fi)
+}
+const pairs=lines.filter(t=>/」\s*「/.test(t))
+assert.equal(pairs.length,16)
+for(const t of pairs){
+  const turns=bundled(t)
+  assert.equal(turns.length,2,t)
+  assert.notEqual(turns[0][0],turns[1][0],t)
+}
+assert.equal(JA_PITCH['いいえ|いいえ'],'LHH')
+assert.notEqual(index['いいえ|いいえ'],index['家|いえ'])
+assert.equal(bundled('大阪から来ましたか。')[0][1],'大阪から来ましたか？')
+assert.equal(bundled('いいえ、東京から来ました。')[0][0],cast['春'])
+assert.equal(packed.size,704)
 assert.equal(fs.readdirSync('assets/voice').filter(f=>f.endsWith('.mp3')).length,packed.size)
 console.log('Verified all Kyoto readings, pitch pairs, regional terms and nine music tracks')
