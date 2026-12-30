@@ -4,57 +4,22 @@
   const spokenTerm = entry => entry.fi.replace(/\s*\(\d\)/g, '')
   const sameLemma = (word, entry) => word?.lemma.toLowerCase() === spokenTerm(entry).toLowerCase()
 
-  // Match whole words, preferring longer expressions. Only use unambiguous
-  // inflections from linked entries, never guess a lemma by prefix.
-  function chapterTerms(chapter, words, wordForms) {
-    const direct = new Map()
-    const forms = new Map()
-    for (const entry of chapter.vocab) {
-      for (const raw of [entry.fi, entry.standard, entry.surface || '']) {
-        const term = raw.replace(/\s*\(\d\)/g, '').replace(/[.!?]+$/, '').trim().toLowerCase()
-        if (term.length < 1 || /[+()=/.?*]/.test(term) || term.startsWith('-')) continue
-        if (!direct.has(term)) direct.set(term, { entry, term })
-      }
-      const word = words.get(entry.wordId)
-      if (!sameLemma(word, entry)) continue
-      const variants = (word.nominal?.caseForms ?? []).map(f => [f.case, f.form])
-      variants.push(['plural', word.number?.plural])
-      for (const key of ['present1sg', 'past3sg', 'nutParticiple']) variants.push([key, word.verb?.[key]])
-      for (const [form, raw] of variants) {
-        if (!raw || form === 'nom' || !/^\p{L}{2,}$/u.test(raw)) continue
-        const term = raw.toLowerCase()
-        const prior = forms.get(term)
-        if (!forms.has(term)) forms.set(term, { entry, form, term })
-        else if (prior?.entry.id !== entry.id || prior.form !== form) forms.set(term, null)
-      }
-    }
-    for (const [term, result] of forms) if (result && !direct.has(term)) direct.set(term, result)
-    const linked = new Map(chapter.vocab.filter(e => sameLemma(words.get(e.wordId), e)).map(e => [e.wordId, e]))
-    for (const [term, id] of Object.entries(wordForms ?? {})) {
-      const entry = linked.get(id)
-      if (entry && !direct.has(term)) direct.set(term, { term, entry })
-    }
-    return [...direct.values()].sort((a, b) => b.term.length - a.term.length)
+  // Reuse the example analyzer's boundaries and lemma readings in the reader.
+  const key=(lemma,kana)=>lemma+'|'+FI.kanaFold(kana)
+  function chapterTerms(chapter, words) {
+    return new Map(chapter.vocab.map(e=>[key(e.fi,words.get(e.wordId)?.reading), e]))
   }
 
   function matches(text, terms) {
-    const lower = text.toLowerCase()
-    const hits = []
-    const letter = ch => !!ch && /[\p{L}\d-]/u.test(ch)
-    for (const candidate of terms) {
-      const { term } = candidate
-      for (let i = lower.indexOf(term); i >= 0; i = lower.indexOf(term, i + 1)) {
-        const end = i + term.length
-        hits.push({ ...candidate, i, end })
-      }
+    const hits=[]
+    let i=0
+    for(const [term,reading,lemma,pos,,kana] of window.JA_SEGMENTS[text]||[]){
+      const entry=reading && pos!=='人名' && terms.get(key(lemma,kana))
+      const end=i+term.length
+      if(entry)hits.push({entry,term,i,end})
+      i=end
     }
-    hits.sort((a, b) => a.i - b.i || b.end - a.end)
-    let end = 0
-    return hits.filter(hit => {
-      if (hit.i < end) return false
-      end = hit.end
-      return true
-    })
+    return hits
   }
 
   FI.createReader = function ({ book, app, words, state, render, persist, setPref, t, th, esc,
@@ -74,7 +39,7 @@
     }
     function indexChapter(chapter) {
       if (indexed.has(chapter.id)) return
-      const terms = chapterTerms(chapter, words, book.wordForms)
+      const terms = chapterTerms(chapter, words)
       for (const text of chapter.texts) {
         for (const line of text.lines) {
           const hits = matches(line.text, terms)
@@ -228,18 +193,22 @@
     function highlight(line, spoken = false) {
       const source = spoken ? line.spoken : line.text
       const compare = readingMode() === 'parallel' && line.spoken
-      const other = compare ? new Set((spoken ? line.text : line.spoken).toLowerCase().match(/[\p{L}]+/gu)) : null
-      const format = s => !other ? esc(s) : esc(s).replace(/[\p{L}]+/gu, word =>
-        other.has(word.toLowerCase()) ? word : `<strong>${word}</strong>`)
-      if (readerPrefs().vocabulary === 'off') return format(source)
-      let out = '', cursor = 0
-      lines.get(line.id)[spoken ? 'spokenHits' : 'hits'].forEach(({ i, end, entry }, idx) => {
-        out += format(source.slice(cursor, i))
-        const saved = Object.hasOwn(state().library.saved, entry.id)
-        out += `<button class="lib-w${familiar(entry) ? ' familiar' : ''}${saved ? ' saved' : ''}" data-act="lib-word" data-id="${esc(line.id)}" ${spoken ? 'data-spoken="1"' : ''} data-idx="${idx}">${format(source.slice(i, end))}</button>`
-        cursor = end
-      })
-      return out + format(source.slice(cursor))
+      const units=window.JA_SEGMENTS[source]
+      if(!units||readerPrefs().vocabulary==='off')return esc(source)
+      const other=compare && new Set(window.JA_SEGMENTS[spoken?line.text:line.spoken]?.map(u=>u[0]))
+      const hits=lines.get(line.id)[spoken?'spokenHits':'hits']
+      let cursor=0
+      return units.map(([surface,reading],n)=>{
+        const idx=hits.findIndex(hit=>hit.i===cursor)
+        cursor+=surface.length
+        if(!reading)return esc(surface)
+        const content=idx<0?FI.Examples.button(source,n,false):esc(surface)
+        const styled=other&&!other.has(surface)?'<strong>'+content+'</strong>':content
+        if(idx<0)return styled
+        const {entry}=hits[idx]
+        const saved=Object.hasOwn(state().library.saved,entry.id)
+        return `<button class="lib-w${familiar(entry) ? ' familiar' : ''}${saved ? ' saved' : ''}" data-act="lib-word" data-id="${esc(line.id)}" ${spoken ? 'data-spoken="1"' : ''} data-idx="${idx}">${styled}</button>`
+      }).join('')
     }
     function addButton(entry, lineId, modal = false) {
       const scheduled = !!state().reviews[entry.id]
@@ -554,9 +523,9 @@
       </div>`
     }
     // The nine panels share one 3 × 3 sheet. Keep the association stable across reordering.
-    const kuppiArt = Object.fromEntries(chapters.map(({texts:[t]},i)=>[t.id,[i,t.title,t.questions[0].fi]]))
+    const chapterArt = Object.fromEntries(chapters.map(({texts:[t]},i)=>[t.id,[i,t.title,t.questions[0].fi]]))
     function illustration(text, thumbnail = false) {
-      const panel = kuppiArt[text.id]
+      const panel = chapterArt[text.id]
       if (!panel) return ''
       const [i, description, question] = panel
       const axis = [0.4, 50, 99.6]
@@ -715,9 +684,7 @@
       </section>`
     }
     function avatar(name) {
-      const i = ['Nora', 'Sami', 'Elli', 'Leena', 'Olli', 'Eetu'].indexOf(name)
-      if (i < 0) return ''
-      return `<span class="lib-face" aria-hidden="true" style="background-position:${i % 2 ? 92.5 : 50}% ${[0, 50, 100][Math.floor(i / 2)]}%"></span>`
+      return name ? `<span class="lib-face" lang="ja" aria-hidden="true">${esc(name[0])}</span>` : ''
     }
     function studyWords(line) {
       if (readerPrefs().translations !== 'side' || readerPrefs().vocabulary === 'off') return ''

@@ -1,0 +1,36 @@
+4|ですか|用「ですか」礼貌地确认地点或情况。|Use ですか for a polite question.|在京都站向站员问路。|Ask for directions at Kyoto Station.
+2|何で京都駅に着きましたか。|乘什么到达京都站？|How did Haru reach Kyoto Station?|新幹線|バス|飛行機
+12|春はどこから来ましたか。|小春从哪里来？|Where did Haru come from?|東京|大阪|奈良
+17|地下鉄で何分かかりますか。|坐地铁要几分钟？|How long is the subway ride?|10分|三分|二十分
+10|から|「戸棚から」指出取出茶杯的起点。|から marks the source of the cups.|在町屋吃早饭，向同伴借茶杯。|Ask for cups over breakfast in a townhouse.
+1|何時に目が覚めましたか。|几点醒来的？|What time did Haru wake up?|六時|七時|八時
+10|湯飲みをいくつ出しますか。|要拿几个茶杯？|How many cups are needed?|三つ|二つ|四つ
+14|風鈴には何の絵がありますか。|风铃上画着什么？|What is painted on the chime?|金魚|桜|鳥
+5|ながら|用动词ます形去掉ます再接ながら，表示同时进行的动作。|Add ながら to a verb stem for simultaneous actions.|在锦市场询问价格，再说出购买数量。|Ask a price at the market and say how many you need.
+1|二人はどの市場に来ましたか。|两人到了哪个市场？|Which market did they visit?|錦市場|黒門市場|築地市場
+7|なすは一本いくらですか。|茄子一根多少钱？|How much is one eggplant?|百円|二百円|三百円
+16|美咲はどこで働いていますか。|美咲在哪里上班？|Where does Misaki work?|花屋|本屋|旅館
+6|てもいい|动词て形接もいいですか，用来征求许可。|Use the te-form with もいいですか to ask permission.|在河边问路，再请店主允许自己避雨。|Ask for directions and permission to take shelter.
+3|橋の手前でどうしますか。|过桥前怎么走？|Which way before the bridge?|左に曲がる|右に曲がる|橋を渡る
+11|写真はいつ撮りましたか。|照片是什么时候拍的？|When was the photo taken?|去年の夏祭り|今年の春|昨日の朝
+13|風鈴の何が切れましたか。|风铃哪里断了？|What snapped on the chime?|糸|紙|ガラス
+14|取りに|「动词ます形去掉ます＋に行く」表示去做某事。|Use the verb stem with に行く to express purpose.|给工坊打电话，确认取件时间。|Call a workshop and confirm a pickup time.
+3|工房はどこにありますか。|工坊在哪里？|Where is the workshop?|東山|嵐山|大阪
+9|どんな絵が描いてありましたか。|画着什么图案？|What was painted on the chime?|白い波|赤い金魚|青い鳥
+16|春は何時ごろ伺いますか。|小春准备几点左右过去？|When is Haru planning to arrive?|三時ごろ|二時ごろ|五時ごろ
+8|たら|「出たら」表示通过检票口之后再做下一步。|出たら gives the next step after leaving the gate.|问清换乘车站和公交刷卡方法。|Ask where to change and how to pay on a bus.
+4|二人は何に乗りましたか。|两人乘上了什么？|What did they board?|京阪電車|新幹線|タクシー
+7|どの駅で降りますか。|在哪一站下车？|Where do they get off?|七条駅|京都駅|大阪駅
+15|のれんは何色ですか。|门帘是什么颜色？|What color is the shop curtain?|青|赤|白
+13|によって|「厚さによって」指出造成声音差异的因素。|によって introduces the factor that changes the sound.|向师傅询问声音的区别和修理费用。|Ask about sound differences and the price of repairs.
+4|職人は何を開けましたか。|师傅打开了什么？|What did the artisan open?|木の箱|紙の袋|窓
+13|何によって音が変わりますか。|声音随什么变化？|What changes the sound?|ガラスの厚さ|糸の色|紙の絵
+18|誰が修理代を払いましたか。|谁付了修理费？|Who paid for the repair?|美咲|春|蓮
+16|ずつ|数量词后接ずつ，表示按同样的数量分配。|ずつ distributes an equal number to each group.|分配制作灯笼的任务，按颜色买纸。|Divide tasks and buy paper in several colors.
+2|地蔵盆では何を願いますか。|地藏盆祈求什么？|What do people wish for at Jizo Bon?|子どもたちの健康|商売の成功|旅行の安全
+4|提灯に何を書きますか。|在灯笼上写什么？|What goes on the lanterns?|子どもたちの名前|店の住所|祭りの時間
+16|和紙は各色何枚ですか。|每种颜色要买几张和纸？|How many sheets of each color?|三枚|一枚|五枚
+4|ところです|动词原形加ところです表示正要做某事。|A dictionary form with ところです means about to do something.|教小朋友做风铃短册，讲述夏天的回忆。|Teach a child to make a paper strip and share a summer memory.
+2|子どもたちは何を着ていますか。|孩子们穿着什么？|What are the children wearing?|浴衣|制服|上着
+11|男の子は何を描いていますか。|男孩在画什么？|What is the boy drawing?|花火|魚|風鈴
+19|風はどこから吹いてきましたか。|风从哪里吹来？|Where does the breeze come from?|鴨川の方|駅の方|山の方

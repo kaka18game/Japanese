@@ -158,7 +158,7 @@ window.FI.createPronunciation = function ({ app, esc, t, th, toast, FAST }) {
         clipEl.play()?.catch?.(() => { if (id === attempt) fallback() })
       } catch { fallback() }
     }
-    if (!audioPath && !FAST) audioPath = FI.Voice.url(spoken)
+    if (!audioPath && !FAST) audioPath = FI.Voice.url(spoken,text)
     if (!audioPath && !japaneseVoice() && (navigator.onLine || navigator.serviceWorker?.controller) && !FAST && FI.Island.online()) {
       audioPath = FI.Island.voiceURL(spoken)
     }

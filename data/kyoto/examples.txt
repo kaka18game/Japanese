@@ -1,0 +1,83 @@
+明るい|浅草の夜は明るいです。|浅草的夜晚灯火通明。|Asakusa is bright at night.
+あそこ|あそこに交番があります。|那边有个警察岗亭。|There is a police box over there.
+暖かい|沖縄は冬でも暖かいです。|冲绳即使冬天也很暖和。|Okinawa is warm even in winter.
+新しい|京都駅で新しい切符を買いました。|在京都站买了新车票。|I bought a new ticket at Kyoto Station.
+あなた|あなたの町にも夏祭りがありますか。|你住的镇上也有夏日祭吗？|Does your town also have a summer festival?
+あの|あの赤い鳥居が見えますか。|看见那座红色鸟居了吗？|Can you see that red torii gate?
+ありがとう|駅まで送ってくれてありがとう。|谢谢你送我到车站。|Thanks for seeing me off at the station.
+いい|今日はお花見にいい天気です。|今天是个适合赏樱的好天气。|It's a good day for cherry blossom viewing.
+いいえ|いいえ、これは抹茶ではありません。|不，这不是抹茶。|No, this isn't matcha.
+忙しい|旅館は連休中とても忙しいです。|旅馆在连休期间非常忙。|The inn is very busy during the holiday.
+いつも|いつも新宿で電車を乗り換えます。|我总是在新宿换乘电车。|I always change trains in Shinjuku.
+上着|富士山に登るなら上着が必要です。|爬富士山要带外套。|You need a jacket to climb Mount Fuji.
+ええ|ええ、この電車は奈良に行きます。|是的，这趟车去奈良。|Yes, this train goes to Nara.
+大きな|神社の前に大きな木があります。|神社前有棵大树。|There is a large tree in front of the shrine.
+お母さん|お母さんに京都のお菓子を送りました。|给妈妈寄了京都的点心。|I sent my mother sweets from Kyoto.
+お父さん|お父さんと銭湯に行きました。|和爸爸一起去了公共澡堂。|I went to the public bath with my father.
+おはよう|おはよう、今日は早いね。|早上好，今天真早啊。|Morning, you're early today.
+カップ|このカップは有田で買いました。|这个杯子是在有田买的。|I bought this cup in Arita.
+カメラ|浅草でカメラを借りました。|在浅草租了相机。|I rented a camera in Asakusa.
+火曜日|この和菓子屋は火曜日が休みです。|这家和果子店周二休息。|This confectionery closes on Tuesdays.
+軽い|この浴衣はとても軽いです。|这件浴衣很轻。|This yukata is very light.
+喫茶店|神田の喫茶店で本を読みます。|我在神田的咖啡馆看书。|I read at a coffee shop in Kanda.
+今日|今日は祇園祭を見に行きます。|今天去看祇园祭。|I'm going to see the Gion Festival today.
+金曜日|金曜日の夜に大阪へ帰ります。|周五晚上回大阪。|I'll return to Osaka on Friday night.
+ここ|ここで靴を脱いでください。|请在这里脱鞋。|Please take your shoes off here.
+この|この駅には急行も止まります。|急行列车也停靠本站。|Express trains also stop at this station.
+これ|これは京都の生八つ橋です。|这是京都的生八桥点心。|This is nama yatsuhashi from Kyoto.
+こんにちは|こんにちは、宅配便です。|您好，送快递的。|Hello, I have a delivery.
+写真|嵐山で家族の写真を撮りました。|在岚山拍了家人的照片。|I took a family photo in Arashiyama.
+授業|日本語の授業は九時に始まります。|日语课九点开始。|Japanese class starts at nine.
+すぐ|駅を出るとすぐに海が見えます。|一出站就能看见大海。|The sea comes into view as soon as you leave the station.
+スプーン|カレー用のスプーンをください。|请给我一把吃咖喱的勺子。|A spoon for my curry, please.
+すみません|すみません、東京駅は次ですか。|请问，下一站是东京站吗？|Excuse me, is Tokyo Station next?
+そちら|そちらは女性専用車両です。|那边是女性专用车厢。|That is a women-only car.
+大丈夫|この切符で大丈夫ですか。|用这张车票可以吗？|Will this ticket do?
+たくさん|奈良公園には鹿がたくさんいます。|奈良公园有很多鹿。|There are many deer in Nara Park.
+小さな|路地に小さなそば屋があります。|巷子里有家小荞麦面店。|There is a little soba shop in the alley.
+ちょうど|ちょうど今、新幹線が着きました。|新干线刚刚到站。|The bullet train just arrived.
+ちょっと|ちょっとコンビニに寄ります。|我顺路去一下便利店。|I'll stop at the convenience store.
+テーブル|テーブルの上におにぎりが二つあります。|桌上有两个饭团。|There are two rice balls on the table.
+では|では、改札の前で会いましょう。|那就在检票口前见吧。|Then let's meet at the ticket gate.
+でも|雨でも花火大会はありますか。|下雨也举办烟花大会吗？|Will the fireworks go ahead even in the rain?
+電話|旅館に電話をかけました。|给旅馆打了电话。|I called the inn.
+ドア|電車のドアが閉まります。|电车车门即将关闭。|The train doors are closing.
+どう|初めての温泉はどうでしたか。|第一次泡温泉感觉如何？|How was your first hot spring bath?
+どうして|どうして大阪に引っ越したんですか。|为什么搬到大阪了？|Why did you move to Osaka?
+どこ|新幹線の乗り場はどこですか。|新干线站台在哪里？|Where is the bullet train platform?
+図書館|京都の図書館で古い地図を見ました。|在京都的图书馆看了老地图。|I saw an old map in a Kyoto library.
+土曜日|土曜日に鎌倉へ行きませんか。|周六一起去镰仓好吗？|Shall we go to Kamakura on Saturday?
+名前|絵馬に自分の名前を書きました。|我在绘马上写下自己的名字。|I wrote my name on a wooden prayer plaque.
+日曜日|日曜日に朝市が開かれます。|周日有早市。|A morning market is held on Sundays.
+パーティー|浴衣でパーティーに参加しました。|我穿着浴衣参加了聚会。|I wore a yukata to the party.
+はい|はい、交通系のカードが使えます。|可以使用交通卡。|Yes, you can use a transit card.
+一つ|たい焼きを一つください。|请给我一个鲷鱼烧。|One taiyaki, please.
+古い|奈良には古いお寺がたくさんあります。|奈良有很多古寺。|There are many old temples in Nara.
+まだ|桜はまだ咲いていません。|樱花还没开。|The cherry blossoms aren't out yet.
+まっすぐ|参道をまっすぐ進んでください。|请沿参道直走。|Walk straight along the shrine approach.
+みんな|みんなでたこ焼きを作りました。|大家一起做了章鱼烧。|We all made takoyaki together.
+向こう|川の向こうに桜が見えます。|河对岸能看到樱花。|I can see cherry blossoms across the river.
+よく|昼はよくうどんを食べます。|午饭我常吃乌冬面。|I often eat udon for lunch.
+ガラス|小樽でガラスの風鈴を買いました。|在小樽买了玻璃风铃。|I bought a glass wind chime in Otaru.
+今度|今度の休みに金沢へ行きます。|下次休假去金泽。|I'll go to Kanazawa on my next holiday.
+サンドイッチ|駅で卵のサンドイッチを買いました。|我在车站买了鸡蛋三明治。|I bought an egg sandwich at the station.
+しばらく|鴨川の岸でしばらく休みました。|在鸭川岸边休息了一会儿。|We rested by the Kamo River for a while.
+十分|十分な時間があれば、城も見たいです。|如果时间充足，我还想看看城堡。|If there's enough time, I'd like to see the castle too.
+女性|着物の女性が道を教えてくれました。|一位穿和服的女士给我指了路。|A woman in a kimono gave me directions.
+そう|そうですね、京都の夏は暑いですね。|是啊，京都的夏天很热啊。|Yes, summers in Kyoto really are hot.
+通る|このバスは銀座を通るそうです。|听说这辆巴士经过银座。|I hear this bus passes through Ginza.
+プレゼント|母へのプレゼントに扇子を選びました。|我选了一把折扇送给妈妈。|I chose a folding fan for my mother.
+息子|息子は仙台の大学に通っています。|我儿子在仙台上大学。|My son attends university in Sendai.
+もうすぐ|もうすぐ梅雨が明けます。|梅雨季快结束了。|The rainy season will end soon.
+もちろん|もちろん、浴衣も借りられます。|当然也可以租浴衣。|Of course you can rent a yukata too.
+予約|箱根の温泉旅館を予約しました。|我预订了箱根的温泉旅馆。|I booked a hot spring inn in Hakone.
+カード|改札でカードをタッチします。|在检票口刷卡。|Tap your card at the ticket gate.
+切れ|ようかんを一切れいただきました。|我吃了一片羊羹。|I had a slice of sweet bean jelly.
+ジュース|青森のりんごジュースが好きです。|我喜欢青森的苹果汁。|I like apple juice from Aomori.
+セット|おそばと天ぷらのセットにします。|我要荞麦面和天妇罗套餐。|I'll have the soba and tempura set.
+そこで|雨が降ってきました。そこで、駅で傘を買いました。|开始下雨了，于是我在车站买了把伞。|It started raining, so I bought an umbrella at the station.
+チーズ|北海道のチーズをお土産にしました。|我买了北海道奶酪作伴手礼。|I chose Hokkaido cheese as a souvenir.
+変更|台風のため、出発時刻が変更になりました。|受台风影响，出发时间变更了。|The departure time changed because of the typhoon.
+ゆっくり|温泉でゆっくり休みたいです。|我想在温泉好好休息。|I'd like to unwind at a hot spring.
+読み|この漢字の読みを教えてください。|请告诉我这个汉字的读音。|Please tell me how to read this kanji.
+笑い|落語を聞いて笑いが止まりません。|听了落语笑个不停。|I can't stop laughing at the rakugo story.

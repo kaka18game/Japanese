@@ -2,7 +2,7 @@
 // CI stamps a new snapshot on each deployment. Scope caches to this Pages path.
 const base = self.registration.scope
 const prefix = 'nihongo-island:' + base
-const shell = prefix + 'shell:island-3'
+const shell = prefix + 'shell:island-4'
 const index = new URL('index.html', base).href
 self.addEventListener('install', event => event.waitUntil((async () => {
   const home = await fetch(index, {cache:'reload'})
@@ -11,7 +11,7 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   const scripts = [...html.matchAll(/<script[^>]* src="(app\/[\w-]+\.js)"/g)].map(m => m[1])
   if (!scripts.includes('app/main.js')) throw new Error('Incomplete application')
   const cache = await caches.open(shell)
-  const files = [...scripts,'app/share-card.js','app/share-preview.js','app/card-thumbs.js','app/styles.css','app/palette.css','assets/kuppi.jpg','assets/kuppi-cast.jpg',
+  const files = [...scripts,'app/share-card.js','app/share-preview.js','app/card-thumbs.js','app/styles.css','app/palette.css','assets/kyoto.svg','assets/windchime.svg',
     'assets/ui/favicon.svg','assets/ui/icon-192.png','assets/ui/icon-512.png','manifest.webmanifest']
   await cache.addAll(files.map(file => new Request(new URL(file,base),{cache:'reload'})))
   await cache.put(index, home)
@@ -66,6 +66,6 @@ self.addEventListener('fetch', event => {
     return
   }
   const home = !path || path === 'index.html'
-  if (!home && !/^(app\/|assets\/kuppi|assets\/ui\/(?:favicon|icon-)|manifest\.webmanifest)/.test(path)) return
+  if (!home && !/^(app\/|assets\/(?:kyoto|windchime)|assets\/ui\/(?:favicon|icon-)|manifest\.webmanifest)/.test(path)) return
   event.respondWith(onlineOrSnapshot(request,home ? index : request.url))
 })

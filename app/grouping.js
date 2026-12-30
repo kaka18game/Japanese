@@ -70,8 +70,12 @@
     return ['memorize', ...modes, 'complete']
   }
 
-  // Five local instrumental tracks.
+  // Instrumental tracks for study.
   FI.BGM_TRACKS = [
+    {id:'kamogawa', name:'鸭川琴音', desc:'日本筝和竹笛，适合静心阅读'},
+    {id:'kissaten', name:'喫茶店午後', desc:'轻柔的咖啡馆爵士'},
+    {id:'enoden', name:'江之电车窗', desc:'沿海电车般的舒缓 Lo-fi 节拍'},
+    {id:'hanabi', name:'夏夜花火', desc:'三味线与轻快的祭典节奏'},
     {id:'mist', name:'薄雾', desc:'舒缓的钢琴与轻柔的铺底音色'},
     {id:'snow', name:'落雪', desc:'轻盈的铃音与钢琴'},
     {id:'aurora', name:'极光', desc:'缓慢起伏的合成器'},

@@ -100,7 +100,7 @@ const url=process.env.TEST_URL||'http://127.0.0.1:4173/'
       const k=await page.evaluate(i=>{const q=FI_LIBRARY.chapters[0].texts[0].questions[i];return q.options.indexOf(q.answer)},n)
       await act('[data-act=lib-answer][data-i="'+n+'"][data-idx="'+k+'"]')
     }
-    assert.equal((await state()).library.scores['kuppi-ovi'],3)
+    assert.equal((await state()).library.scores['kyoto-1'],3)
     assert.equal(await page.evaluate(async()=>{
       const s=FI.Store.load(), {text}=await FI.Store.buildExport(s), parsed=FI.Store.parseImport(text)
       if(!parsed.ok) throw new Error(JSON.stringify(parsed))

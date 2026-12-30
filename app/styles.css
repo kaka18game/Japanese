@@ -412,7 +412,7 @@ input.slot:not(:disabled),.letter-key{touch-action:manipulation;cursor:pointer}
 .mode-row small{display:block;font-size:11px;color:var(--muted);line-height:1.5}
 .mode-row em{font-style:normal;white-space:nowrap}
 /* Five selectable ambient tracks, each with its own preview button. */
-.bgm-tracks{display:flex;flex-direction:column;gap:5px;max-height:30vh;overflow:auto}
+.bgm-tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:7px}
 .bgm-track{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:var(--surface)}
 .bgm-track.active{border-color:var(--blue);background:var(--blue-soft)}
 .bgm-track-main{display:flex;align-items:flex-start;gap:9px;flex:1;min-width:0;cursor:pointer}
@@ -1857,7 +1857,7 @@ body:has(#codex-q) .shell-search{display:none}
   .progress-levels:has(.sample-tag){grid-template-columns:minmax(0,1fr)}
 }
 
-.lib-art{display:block;aspect-ratio:3/2;border-radius:12px;background:var(--surface) url("../assets/kuppi.jpg") no-repeat;background-size:305% auto}
+.lib-art{display:block;aspect-ratio:3/2;border-radius:12px;background:var(--surface) url("../assets/kyoto.svg") no-repeat;background-size:305% auto}
 .lib-item .lib-art{flex:0 0 clamp(48px,14vw,84px);border-radius:7px}
 .lib-picture{margin:0 auto 14px;max-width:420px}
 .lib-picture figcaption{text-align:center;font-size:14px;color:var(--muted);margin-top:6px}
@@ -1873,7 +1873,7 @@ body:has(#codex-q) .shell-search{display:none}
 .lib-primary,.lib-extras{min-width:0}
 .lib-feature,.lib-chapter,.lib-stats,.lib-outcome,.lib-listening,.lib-report{border:var(--stroke);background:var(--surface);border-radius:var(--radius-card);padding:16px}
 .lib-feature .lib-book{padding:0;border:0;box-shadow:none;gap:20px}
-.lib-feature .lib-cover{background:url(../assets/kuppi-cast.jpg) left center/306% auto;width:clamp(94px,28vw,144px);height:auto;aspect-ratio: .66;border-radius:6px 12px 12px 6px;box-shadow:0 5px 14px #15293724}
+.lib-feature .lib-cover{background:url(../assets/windchime.svg) center/cover;width:clamp(94px,28vw,144px);height:auto;aspect-ratio: .66;border-radius:6px 12px 12px 6px;box-shadow:0 5px 14px #15293724}
 .lib-feature .lib-book-meta b,.lib-reading-title h2{font:bold clamp(22px,5vw,32px)/1.14 Georgia,serif;letter-spacing:-.02em}
 .lib-book-meta .lib-bar{margin:12px 0 4px}
 .lib-feature p{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
@@ -1897,7 +1897,7 @@ details.lib-rights{background:none;margin:20px 0 0;padding:10px;color:var(--mute
 .lib-chapter .lib-title-group small{color:var(--teal);align-items:center;gap:4px}
 .lib-chapter p{line-height:1.6;margin:10px 0}
 .lib-chapter .vocab{margin:10px 0 0;border:none;min-height:44px}
-.lib-face{display:inline-block;flex:none;width:32px;height:32px;vertical-align:middle;border-radius:50%;background:url(../assets/kuppi-cast.jpg) center/456% auto;margin-right:6px}
+.lib-face{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;vertical-align:middle;border-radius:50%;background:#25556a;color:#fff4de;margin-right:6px}
 body:has(.lib-read) :is(.shell-top,.shell-tabbar){display:none}
 body:has(.lib-read){--shell-h:0px;background:var(--bg)}
 body .wrap.lib-read{padding:0 var(--edge) calc(var(--player-height,164px) + var(--dock-bottom) + 18px);min-height:100dvh;background:var(--bg);color:var(--text)}
@@ -2733,3 +2733,12 @@ kbd{border:var(--stroke);border-bottom-width:2px;border-radius:6px;background:va
 @media(max-width:600px){.ja-tools button:last-child{grid-column:1/-1}.ja-inspect .ja-content{padding:12px}.ja-steps{gap:4px}.ja-steps .btn{padding-inline:7px}}
 .ja-audio-select{border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:16px}
 .ja-audio-select select{display:block;margin:8px 0 12px;width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:10px;font:inherit}
+
+.ja-contrasts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ja-contrasts .btn{padding:7px 3px;gap:6px;height:auto}
+.ja-contrasts b{font-size:13px}
+.ja-contrasts small{display:block;color:var(--muted);font-size:11px;font-weight:400;line-height:1.5}
+.ja-contrasts .jp-pitch{margin:0}
+.jp-pitch{display:inline-block;vertical-align:middle;margin-inline:5px;font-size:12px;letter-spacing:.08em;font-weight:600;line-height:1.6;padding:1px 6px;border-radius:5px;background:#e1f4ed;color:#185847}
+.ja-lead{flex-wrap:wrap}
+.lib-say .ja-unit:not(:hover,:focus-visible){border-color:transparent;line-height:inherit;padding:0;margin:0}

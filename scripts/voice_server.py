@@ -35,26 +35,28 @@ class Voice:
         import onnxruntime as ort
         install(folder)
         self.lock=Lock()
-        self.clips=folder/'cache-v1'
+        self.clips=folder/'cache-accent2'
         self.clips.mkdir(exist_ok=True)
         self.tokens=json.loads((ROOT/'data/phonemes.json').read_text())
         self.style=np.fromfile(folder/'jf_alpha.bin','float32').reshape(-1,256)
         opt=ort.SessionOptions()
         opt.intra_op_num_threads=2
         opt.inter_op_num_threads=1
-        self.session=ort.InferenceSession(str(folder/'model_quantized.onnx'),opt,providers=['CPUExecutionProvider'])
+        from prosody import accent_model
+        self.session=ort.InferenceSession(accent_model(folder/'model_quantized.onnx'),opt,providers=['CPUExecutionProvider'])
 
     def render(self,code):
         import numpy as np
         import lameenc
-        ids=self.tokens[code]
+        ids,pitch=self.tokens[code]
         filename=self.clips/(code+'.mp3')
         with self.lock:
             if filename.exists():
                 return filename.read_bytes()
             x={'input_ids':np.array([[0,*ids,0]],dtype='int64'),
                'style':self.style[len(ids):len(ids)+1],
-               'speed':np.array([1.03],dtype='float32')}
+               'mora_hz':np.array([pitch],dtype='float32'),
+               'speed':np.array([1.05],dtype='float32')}
             y=self.session.run(None,x)[0].flatten()
             peak=np.max(abs(y))
             if not np.isfinite(peak) or peak<.01:

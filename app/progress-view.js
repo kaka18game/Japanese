@@ -45,7 +45,7 @@
     const header = key => `<div class="info-head"><h3>${th(key)}</h3>
       <button class="info-close" data-modal="cancel" aria-label="${th('common.close')}">${FI.icon('close')}</button></div>`
     const medal = b => `<span data-tier="${Math.min(8,b.tier || 1)}" class="prize prize-${b.category}${b.earned ? ' earned' : ''}" aria-hidden="true">
-      <span>${b.id === 'kuppi' ? '<svg class="ico" viewBox="0 0 24 24" fill="#ffcc46" stroke="#8c5218" stroke-width="1.4"><path d="M16 7h3a4 4 0 0 1 0 8h-3" fill="none"/><path d="M3 5h14v9a7 5 0 0 1-14 0Z"/><path d="M3 21h16M10 8v8m-3-6 3 3 3-3" fill="none"/></svg>' : FI.icon(b.icon, b.id === 'stars' ? 'medal-star' : '')}</span></span>`
+      <span>${b.id === 'kyoto' ? '<svg class="ico" viewBox="0 0 24 24" fill="#ffcc46" stroke="#8c5218" stroke-width="1.4"><path d="M4 13a8 8 0 1 1 16 0Z"/><path d="M12 2v3m0 8v4" fill="none"/><path d="m10 16 4-1 2 6-4 1Z"/></svg>' : FI.icon(b.icon, b.id === 'stars' ? 'medal-star' : '')}</span></span>`
 
     function links(state, counts, week) {
       const list = FI.Progress.series(FI.Progress.badges(state, counts))

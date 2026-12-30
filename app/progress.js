@@ -16,48 +16,48 @@
     return { completed, words: words.size }
   }
 
-  // Stops are derived from unique study dates. The legacy Aurora reward stays at Inari.
+  // Preserve the original study-day thresholds and rewards.
   const stops = [
-    ['Helsinki','赫尔辛基','Helsinkiin',0,0],
-    ['Porvoo','波尔沃','Porvooseen',3,1],
-    ['Espoo','埃斯波','Espooseen',5,6],
-    ['Vantaa','万塔','Vantaalle',7,7],
-    ['Tampere','坦佩雷','Tampereelle',10,2],
-    ['Hämeenlinna','海门林纳','Hämeenlinnaan',14,8],
-    ['Lahti','拉赫蒂','Lahteen',18,4],
-    ['Jyväskylä','于韦斯屈莱','Jyväskylään',22,6],
-    ['Kuopio','库奥皮奥','Kuopioon',26,6],
-    ['Oulu','奥卢','Ouluun',30,3],
-    ['Mikkeli','米凯利','Mikkeliin',37,6],
-    ['Savonlinna','萨翁林纳','Savonlinnaan',45,6],
-    ['Kemi','凯米','Kemiin',52,4],
-    ['Rovaniemi','罗瓦涅米','Rovaniemelle',60,4],
-    ['Sodankylä','索丹屈莱','Sodankylään',70,4],
-    ['Saariselkä','萨利色尔卡','Saariselälle',80,5],
-    ['Ivalo','伊瓦洛','Ivaloon',90,4],
-    ['Inari','伊纳里','Inariin',100,5],
-    ['Turku','图尔库','Turkuun',115,1],
-    ['Naantali','楠塔利','Naantaliin',130,1],
-    ['Rauma','劳马','Raumalle',145,1],
-    ['Pori','波里','Poriin',160,6],
-    ['Vaasa','瓦萨','Vaasaan',180,3],
-    ['Mariehamn','玛丽港','Maarianhaminaan',200,3],
-    ['Lappeenranta','拉彭兰塔','Lappeenrantaan',225,6],
-    ['Imatra','伊马特拉','Imatralle',250,6],
-    ['Joensuu','约恩苏','Joensuuhun',275,6],
-    ['Koli','科利','Kolille',300,6],
-    ['Nurmes','努尔梅斯','Nurmekseen',330,1],
-    ['Kajaani','卡亚尼','Kajaaniin',365,6],
-    ['Kuusamo','库萨莫','Kuusamoon',410,4],
-    ['Ruka','鲁卡','Rukalle',460,4],
-    ['Levi','列维','Leville',520,5],
-    ['Ylläs','于莱斯','Ylläkselle',580,4],
-    ['Kilpisjärvi','基尔皮斯耶尔维','Kilpisjärvelle',650,5],
-    ['Utsjoki','乌茨约基','Utsjoelle',730,5],
-  ].map(([name, zh, to, day, scene], index) => ({
-    name, zh, day, scene, index, chapter: Math.floor(index / 6), greeting: `${name}へようこそ！`
+    ['東京','东京','浅草寺',0,0,[138.0, 164.6]],
+    ['横浜','横滨','赤レンガ倉庫',3,1,[136.4, 168.8]],
+    ['鎌倉','镰仓','鶴岡八幡宮',5,2,[135.5, 170.9]],
+    ['箱根','箱根','芦ノ湖',7,2,[130.0, 172.8]],
+    ['川越','川越','時の鐘',10,1,[134.8, 161.3]],
+    ['日光','日光','東照宮',14,1,[136.0, 147.8]],
+    ['長野','长野','善光寺',18,4,[121.9, 149.4]],
+    ['松本','松本','松本城',22,1,[119.7, 156.3]],
+    ['金沢','金泽','兼六園',26,1,[106.6, 151.0]],
+    ['高山','高山','宮川朝市',30,4,[112.6, 157.8]],
+    ['名古屋','名古屋','名古屋城',37,0,[109.0, 173.1]],
+    ['静岡','静冈','三保の松原',45,3,[125.2, 175.8]],
+    ['京都','京都','清水寺',52,1,[97.8, 176.0]],
+    ['宇治','宇治','平等院',60,1,[98.1, 177.8]],
+    ['奈良','奈良','奈良公園',70,1,[98.4, 181.1]],
+    ['大阪','大阪','通天閣',80,0,[95.1, 181.6]],
+    ['神戸','神户','メリケンパーク',90,0,[92.0, 181.0]],
+    ['姫路','姬路','姫路城',100,1,[86.9, 178.6]],
+    ['岡山','冈山','後楽園',115,1,[79.4, 181.3]],
+    ['倉敷','仓敷','美観地区',130,1,[77.7, 182.4]],
+    ['尾道','尾道','千光寺',145,1,[72.0, 185.4]],
+    ['広島','广岛','平和記念公園',160,0,[64.5, 185.8]],
+    ['廿日市','廿日市','厳島神社',180,2,[63.2, 187.2]],
+    ['松山','松山','道後温泉',200,1,[67.9, 194.4]],
+    ['福岡','福冈','大濠公園',225,0,[43.8, 198.6]],
+    ['長崎','长崎','グラバー園',250,0,[38.7, 212.3]],
+    ['熊本','熊本','熊本城',275,1,[47.1, 211.0]],
+    ['別府','别府','海地獄',300,3,[54.9, 202.9]],
+    ['鹿児島','鹿儿岛','桜島',330,3,[46.5, 230.6]],
+    ['那覇','那霸','首里城',365,1,[17.2, 316.5]],
+    ['仙台','仙台','瑞鳳殿',410,1,[148.7, 124.0]],
+    ['盛岡','盛冈','盛岡城跡公園',460,4,[151.5, 100.8]],
+    ['青森','青森','青森ベイブリッジ',520,4,[147.4, 82.7]],
+    ['函館','函馆','五稜郭',580,5,[147.5, 67.2]],
+    ['小樽','小樽','小樽運河',650,5,[150.0, 44.8]],
+    ['札幌','札幌','時計台',730,4,[153.5, 47.0]],
+  ].map(([name, zh, landmark, day, scene, point], index) => ({
+    name, zh, landmark, day, scene, point, index, chapter: Math.floor(index / 6), greeting: `${name}へようこそ！`
   }))
-  const auroraDay = stops.find(stop => stop.name === 'Inari').day
+  const auroraDay = stops[17].day
 
   function journey(state) {
     const { days, total } = FI.Streak.streakStats(state)
@@ -237,10 +237,10 @@
       extend('recall', 'memory' + days, 'clock', n, [1, 10, 50, 100, 300, 500])
     }
     const book = window.FI_LIBRARY
-    const chapters = book?.id === 'kuppi' ? book.chapters.flatMap(c => c.texts) : []
+    const chapters = book?.id === 'kyoto' ? book.chapters.flatMap(c => c.texts) : []
     if (chapters.length === 9) {
       const finished = chapters.filter(t => state.library.read[t.id]).length
-      list.push(badge('reading', 'kuppi', 'book', finished, 9))
+      list.push(badge('reading', 'kyoto', 'book', finished, 9))
       extend('reading', 'readerStars', 'star', FI.Study.readingStars(state), [3, 9, 18, 27])
     }
     for (const c of courses(state)) {

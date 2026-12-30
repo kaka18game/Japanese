@@ -15,6 +15,12 @@
     if(l.spoken)examples.set(l.spoken,l.translation)
   }
   const notes={
+    '七月の京都は暑いです。':'月份「七月」读しちがつ。「七月の京都」是整个话题，は提示话题，暑い说的是天气。热茶烫手时则写成「熱い」。',
+    '新幹線が京都駅に着きました。':'が标出到站的是新干线，に标出到达的地点。着く是五段动词，去掉く，加きました，表示已经到达。',
+    '春は大きなかばんを持っています。':'这里的春（はる）是人名。大きな直接修饰かばん，持っています描述正提着包的状态。注意持つ的て形是持って。',
+    'すみません、中央口はどこですか。':'中央口读ちゅうおうぐち，在这里指车站中央检票口。问路时先说すみません，再把中央口换成西口或東口就能问其他出口。',
+    '地下鉄で10分です。':'で表示交通方式。10分读じゅっぷん，表示所需时间。改成「地下鉄で10分かかります」也可以。',
+    'はい、七条駅で降ります。':'七条駅在京都读しちじょうえき。で表示下车这一动作发生的地点。对比「七条駅に着きます」中表示到达地点的に。',
     '水を一杯ください。':'在店里点单时，用「物品＋を＋数量＋ください」。水是想要的东西，一杯是数量。想要两杯，就说「水を二杯ください」。',
     '毎朝、牛乳を飲みます。':'毎朝说明习惯，牛乳是喝的东西。把牛乳换成お茶，就变成每天早上喝茶。这里的ます表示礼貌，结合毎朝理解为习惯。',
     'コーヒーに砂糖を入れますか。':'「容器或目标＋に＋东西＋を＋入れる」。咖啡是糖要放进去的地方，糖才是被放进去的东西。か把这句话变成了问题。',
@@ -117,7 +123,7 @@
     ctx.stopSound()
     current=t;position=i;book=fromBook
     const [s,r,b,p,m,br,f]=word
-    const ref=headwords.get(key(b,br))
+    const ref=p!=='人名'&&headwords.get(key(b,br))
     const xs=row.map((w,n)=>w[1]?n:-1).filter(n=>n!==-1)
     const at=xs.indexOf(i),ex=examples.get(t)
     const trans=en()?ex?.en:ex?.zh||ex?.en
@@ -130,7 +136,7 @@
       <div class="tip">${esc(trans)}${line}</div>
       <div class="actions">${read(pick('整句','Sentence'),'all')}${read(pick('慢速','Slow'),'slow')}</div>
       <section class="ja-definition">
-        <div class="ja-lead"><b lang="ja">${esc(s)}</b><span lang="ja">${esc(r)}</span>${read(pick('听读','Listen'),'unit')}</div>
+        <div class="ja-lead"><b lang="ja">${esc(s)}</b><span lang="ja">${esc(r)}</span>${FI.Voice.pitch(s,r,en())}${read(pick('听读','Listen'),'unit')}</div>
         <span class="badge blue">${esc(p)}</span> ${ref?'<span class="badge">'+ref.cefr+'</span> ':''}<strong>${esc(en()&&ref?ref.senses[0].en:m||(p==='助词'?'':p==='助动词'?'补充时态、语气或判断':'暂无可靠释义'))}</strong>
         ${s!==b?'<p>原形　<b lang="ja">'+esc(b)+'</b>　'+esc(br)+read('原形','base')+'</p>':''}
         ${f?'<p>构成　<span lang="ja">'+esc(f)+'</span></p>':''}
@@ -177,5 +183,5 @@
       save();display(current,position,book)
     }
   }
-  FI.Examples={mark,collection,bind(context,persist){ctx=context;save=persist}}
+  FI.Examples={mark,button,collection,bind(context,persist){ctx=context;save=persist}}
 })(window.FI)

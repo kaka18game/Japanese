@@ -4,14 +4,15 @@
   const id=t=>Object.hasOwn(JA_VOICE_IDS,t)?JA_VOICE_IDS[t]:JA_VOICE_IDS[FI.kanaFold(t)]
   let choice='auto'
   try {choice=localStorage.getItem('nihongo-voice')||'auto'} catch {}
-  function url(text){
+  function clipPath(code){
+    const path='assets/voice/'+code+'.mp3'
+    return window.FI_MEDIA?.[path]||path
+  }
+  function url(text,surface=''){
     if(choice!=='auto')return null
-    const code=id(text)
+    const code=(surface&&id(surface+'|'+text))||id(text)
     if(!code)return null
-    if(packaged.has(code)){
-      const path='assets/voice/'+code+'.mp3'
-      return window.FI_MEDIA?.[path]||path
-    }
+    if(packaged.has(code))return clipPath(code)
     if(server&&FI.Island.online())return 'voice/'+code+'.mp3'
     return null
   }
@@ -22,6 +23,13 @@
     const list=voices()
     return list.find(v=>'device:'+v.voiceURI===choice)||list[0]
   }
+  function pitch(surface,reading,en=false){
+    const pattern=window.JA_PITCH?.[surface+'|'+reading]
+    if(!/^[HL]{2,8}$/.test(pattern)||!pattern.includes('L')||!pattern.includes('H'))return ''
+    const label=en?'Pitch guide':'重音参考'
+    const marks=en?pattern:pattern.replaceAll('H','高').replaceAll('L','低')
+    return '<span class="jp-pitch" title="'+label+'">'+marks+'</span>'
+  }
   function settings(body,ctx){
     const pick=(zh,en)=>ctx.lang==='en'?en:zh
     const panel=document.createElement('section')
@@ -29,7 +37,11 @@
     panel.innerHTML=`<label>${pick('朗读声音','Reading voice')}<select aria-label="${pick('朗读声音','Reading voice')}"></select></label>
       <div class="actions"><button class="btn sm primary" data-demo="normal">${FI.icon('speaker')}${pick('试听','Preview')}</button>
       <button class="btn sm" data-demo="slow">${pick('慢速试听','Slow preview')}</button></div>
-      <p lang="ja">毎朝、牛乳を飲みます。</p><p class="tip"></p>`
+      <p lang="ja">毎朝、牛乳を飲みます。</p><p class="tip"></p>
+      <strong>${pick('东京式重音对比','Tokyo pitch contrast')}</strong>
+      <p>${pick('点听内置示范，比较两拍的音高。标记为单词独读时的重音估计。','Listen to the built-in clips and compare the two moras. Pitch estimates are for isolated words.')}</p>
+      <div class="ja-contrasts">${[['雨','あめ','雨','Rain'],['飴','あめ','糖果','Candy'],['箸','はし','筷子','Chopsticks'],['橋','はし','桥','Bridge']].map(([word,r,zh,en])=>
+        `<button class="btn sm" data-accent="${word}" data-kana="${r}">${FI.icon('speaker')}<span><b lang="ja">${word} ${r}</b><small>${pick(zh,en)}</small></span>${pitch(word,r,ctx.lang==='en')}</button>`).join('')}</div>`
     body.prepend(panel)
     const select=panel.querySelector('select')
     function update(){
@@ -52,6 +64,8 @@
       update()
     }
     panel.onclick=e=>{
+      const pair=e.target.closest('[data-accent]')
+      if(pair)return ctx.speak(pair.dataset.accent,'normal',clipPath(id(pair.dataset.accent+'|'+pair.dataset.kana)),pair)
       const b=e.target.closest('[data-demo]')
       if(b)ctx.speak('毎朝、牛乳を飲みます。',b.dataset.demo,null,b)
     }
@@ -60,5 +74,5 @@
     body.closest('dialog').addEventListener('close',()=>synth?.removeEventListener?.('voiceschanged',update),{once:true})
     body.querySelector('#ja-online').addEventListener('change',update)
   }
-  FI.Voice={url,voices,preferred,settings,server}
+  FI.Voice={url,voices,pitch,preferred,settings,server}
 })(window.FI)

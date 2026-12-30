@@ -2697,7 +2697,7 @@
           ${picture(s.image, word.id, 'today-word-pic', imageAlt(s.image))}
           <div class="today-word-body">
             <p class="today-word-lemma fi">${esc(word.lemma)}</p>
-            <p class="today-word-ipa">${esc(word.ipa)}${speechButton(word.lemma, FI.itemAudio(word), 'audio.word')}</p>
+            <p class="today-word-ipa">${esc(word.ipa)}${FI.Voice.pitch(word.lemma,word.reading,uiLang()==='en')}${speechButton(word.lemma, FI.itemAudio(word), 'audio.word')}</p>
             <p class="today-word-mean">${esc(s.zh)} · ${esc(s.en)}</p>
             <button class="today-pick-go" data-act="open-word" data-id="${esc(word.id)}">${th('today.word.card')}${FI.icon('right')}</button>
           </div>
@@ -3214,7 +3214,7 @@
       ${picture(s.image, item.id, 'mem-pic')}
       <div>
         <p class="lemma">${esc(item.lemma)}</p>
-        <p class="ipa">${esc(item.ipa)}${speechButton(item.lemma, FI.itemAudio(item), 'audio.word')}</p>
+        <p class="ipa">${esc(item.ipa)}${FI.Voice.pitch(item.lemma,item.reading,uiLang()==='en')}${speechButton(item.lemma, FI.itemAudio(item), 'audio.word')}</p>
         <div class="badges"><span class="badge blue">${esc(item.cefr)}</span><span class="badge">${esc(FI.posText(item, uiLang()))}</span>${verbBadge}</div>
         <div class="gloss-box">${meaningLines(s.zh, s.en)}</div>
         ${exampleBlock(item.example,item)}

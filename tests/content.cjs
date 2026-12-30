@@ -98,3 +98,42 @@ assert.equal(JA_SEGMENTS['毎朝、牛乳を飲みます。'][4][2],'飲む')
 assert.equal(JA_SEGMENTS['このかばんは高いです。'][3][4],'贵，价格高')
 assert.equal(JA_SEGMENTS['猫が寝ています。'][2][2],'寝る')
 console.log('Verified',lines.length,'segmented lines and',JA_VOICE_PACK.length,'bundled audio files')
+
+// The reader, exercises and their translations must all point at the new story.
+assert.equal(FI_LIBRARY.title,'鴨川の風鈴')
+const chapterLines=FI_LIBRARY.chapters.flatMap(c=>c.texts[0].lines)
+assert.equal(chapterLines.length,175)
+const japaneseLines=new Set(chapterLines.map(l=>l.text))
+assert.equal(pack.sentences.filter(s=>japaneseLines.has(s.fiText)).length,164)
+const story=JSON.stringify([FI_LIBRARY,pack.sentences,pack.words.map(w=>w.example),JA_GRAMMAR])
+assert.ok(!/フィンランド|ヘルシンキ|芬兰|赫尔辛基|Finland|Helsinki|四つ目のカップ/i.test(story))
+for (const [line,surface,reading] of [
+  ['七月の京都は暑いです。','七月','しちがつ'],
+  ['うん、七条で降りるよ。','七条','しちじょう'],
+  ['すみません、中央口はどこですか。','中央口','ちゅうおうぐち'],
+  ['蓮、久しぶり！','蓮','れん'],
+  ['地下鉄で10分です。','10分','じゅっぷん'],
+  ['澄んだ音が部屋中に響きました。','部屋中','へやじゅう']
+])assert.equal(JA_SEGMENTS[line].find(w=>w[0]===surface)[1],reading)
+assert.equal(JA_SEGMENTS['春は大きなかばんを持っています。'][0][3],'人名')
+for(const [phones,hz] of Object.values(phonemes)){
+  assert.equal(phones.length+2,hz.length)
+  assert.ok(hz.every(n=>Number.isFinite(n)&&n>0))
+}
+for(const [a,b] of [['雨|あめ','飴|あめ'],['箸|はし','橋|はし']]){
+  assert.equal(JA_PITCH[a],'HL')
+  assert.equal(JA_PITCH[b],'LH')
+  assert.notEqual(JA_VOICE_IDS[a],JA_VOICE_IDS[b])
+  assert.deepEqual(phonemes[JA_VOICE_IDS[a]][0],phonemes[JA_VOICE_IDS[b]][0])
+}
+assert.equal(new Set(FI.BGM_TRACK_IDS).size,9)
+for(const id of FI.BGM_TRACK_IDS){
+  assert.ok(fs.statSync('assets/sound/'+id+'.mp3').size>200000)
+  assert.ok(FI.BGM_I18N.en[id].name)
+}
+const packed=new Set(JA_VOICE_PACK)
+for(const t of [...chapterLines.flatMap(l=>[l.text,l.spoken]),...pack.sentences.map(s=>s.fiText)].filter(Boolean)){
+  assert.ok(packed.has(JA_VOICE_IDS[t]),t)
+}
+assert.equal(fs.readdirSync('assets/voice').filter(f=>f.endsWith('.mp3')).length,packed.size)
+console.log('Verified all Kyoto readings, pitch pairs, regional terms and nine music tracks')
