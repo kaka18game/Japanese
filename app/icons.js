@@ -33,6 +33,7 @@
     download: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
     upload: '<path d="M12 15V3M7 8l5-5 5 5M5 21h14"/>',
     trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',
+    dialogue: '<path d="M14 14H8l-5 4V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2Z"/><path d="M19 8a2 2 0 0 1 2 2v11l-4-3h-6a2 2 0 0 1-2-2M7 7h5M7 10h3"/>',
     refresh: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>',
     play: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
     pause: '<path d="M8.5 6v12M15.5 6v12" stroke-width="3.5"/>',

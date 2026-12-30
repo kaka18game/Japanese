@@ -2755,3 +2755,24 @@ kbd{border:var(--stroke);border-bottom-width:2px;border-radius:6px;background:va
 .ja-exchange:hover,.ja-exchange[data-voice]{border-color:var(--blue);color:var(--blue)}
 .ja-more-beats summary{cursor:pointer;font-size:14px;color:var(--blue);padding-block:4px}
 .ja-more-beats .ja-contrasts{margin-top:8px}
+
+/* Keep all three study choices visible above the last session. */
+.practice-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(7px,1.3vw,16px);margin-bottom:var(--gap)}
+.practice-link{--tone:var(--blue);--tint:var(--blue-soft);display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;padding:14px 6px;border:1px solid color-mix(in srgb,var(--tone) 30%,var(--surface));border-radius:var(--radius-card);background:var(--surface);color:var(--tone);text-align:left;cursor:pointer}
+.practice-link[data-act=practice-word]{background:var(--tone);color:var(--surface);border-color:transparent}
+.practice-link[data-act=practice-sentence]{--tone:var(--teal);--tint:var(--teal-soft)}
+.practice-link[data-act=practice-review]{--tone:var(--amber);--tint:var(--amber-soft)}
+.practice-link .ico{width:2.7rem;height:2.7rem;padding:.6rem;background:var(--tint);border-radius:50%}
+.practice-link[data-act=practice-word] .ico{background:color-mix(in srgb,currentColor 15%,transparent)}
+.practice-link span{min-width:0;overflow-wrap:anywhere}
+.practice-link b,.practice-link small{display:block;line-height:1.35}
+.practice-link b{font-size:1.1rem;font-weight:700}
+.practice-link small{font-size:.8rem;margin-top:3px}
+@media(hover:hover){.practice-link:hover{border-color:var(--tone);box-shadow:var(--shadow)}.practice-link[data-act=practice-word]:hover{background:var(--blue-hover)}}
+.practice-link:active{transform:translateY(1px)}
+@media(max-width:620px){
+ .practice-link{flex-direction:column;gap:4px;padding:10px 2px;text-align:center;border-radius:14px}
+ .practice-link .ico{width:1.55rem;height:1.55rem;padding:0;background:none!important}
+ .practice-link b{font-size:clamp(.86rem,3.9vw,1.05rem)}
+ .practice-link small{font-size:clamp(.7rem,3vw,.8rem)}
+}

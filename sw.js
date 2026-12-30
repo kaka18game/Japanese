@@ -2,7 +2,7 @@
 // CI stamps a new snapshot on each deployment. Scope caches to this Pages path.
 const base = self.registration.scope
 const prefix = 'nihongo-island:' + base
-const shell = prefix + 'shell:island-5'
+const shell = prefix + 'shell:island-6'
 const index = new URL('index.html', base).href
 self.addEventListener('install', event => event.waitUntil((async () => {
   const home = await fetch(index, {cache:'reload'})

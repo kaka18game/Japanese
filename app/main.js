@@ -811,7 +811,7 @@
     if (itemIds.some((id) => !source(kind).has(id))) { toast(t('mistake.sameKind')); return }
     const levels = [...new Set(itemIds.map((id) => source(kind).get(id)?.cefr).filter(Boolean))]
     const g = {
-      id: FI.Store.REVIEW_ID,
+      id: FI.Store.reviewId(kind),
       title: t('mistake.review.group'),
       titleEn: 'Mistake review',
       kind,
@@ -2614,6 +2614,35 @@
     </section>`
   }
 
+  function practiceShortcuts(reviews) {
+    function button(kind, icon, label) {
+      return `<button type="button" class="practice-link" data-act="practice-${kind}">
+        ${FI.icon(icon)}<span><b>${th('today.practice.' + kind)}</b><small>${label}</small></span>
+      </button>`
+    }
+    function learn(kind, icon) {
+      const g = FI.Study.practiceGroup(state, kind)
+      const n = Number(g.id.split('-').at(-1))
+      const key = savedGroup(g.id) ? 'today.practice.resume' : 'today.practice.group'
+      return button(kind, icon, th(key, { level: g.level, n }))
+    }
+    const review = FI.Study.wordReview(state, reviews)
+    return `<div class="practice-links" role="group" aria-label="${th('today.practice')}">
+      ${learn('word', 'book')}${learn('sentence', 'dialogue')}
+      ${button('review', 'refresh', th('today.review.' + review.mode, { n: review.count }))}
+    </div>`
+  }
+
+  function reviewWords() {
+    const review = FI.Study.wordReview(state, mistakeEntries())
+    if (review.mode === 'resume') return resumeSession(review.id)
+    if (review.mode === 'quick') return startReview(review.ids, { quick: true })
+    if (review.mode === 'recap') return startReview(review.ids, { recap: true })
+    showModal(`<h3>${th('today.review.empty')}</h3><p>${th('today.review.help')}</p>
+      <div class="actions"><button class="btn" data-modal="cancel">${th('common.close')}</button>
+      <button class="btn primary" data-modal="practice-word">${th('today.practice.word')}</button></div>`)
+  }
+
   function renderToday() {
     const target = todayTarget()
     const doneToday = FI.Store.todayGroups(state)
@@ -2621,7 +2650,7 @@
     const { completed, words } = FI.Progress.counts(state)
     const reviews = mistakeEntries()
     const mistakes = reviews.length
-    const resumeReview = savedGroup(FI.Store.REVIEW_ID)
+    const resumeReview = FI.Store.pending(state, true)
     const batch = resumeReview ? null : FI.Study.reviewBatch(reviews)
     const reached = doneToday.length >= pref().dailyGoal
     const slot = FI.Study.greeting()
@@ -2649,7 +2678,7 @@
       const reviewAction = resumeReview ? 'resume' : batch ? 'review-now' : 'recap'
       const reviewLabel = resumeReview ? th('today.resumeReview')
         : batch ? th('today.reviewDue', { n: batch.ids.length }) : th('today.recap')
-      const cta = paused ? t('today.task.continue')
+      const cta = paused ? t('today.continue.' + g.kind)
         : target.allDone ? t('today.task.relearn')
           : t(doneToday.length ? 'today.nextCount' : g.kind === 'word' ? 'today.newWords' : 'today.newLines', { n: g.itemIds.length })
       const act = paused ? 'resume' : 'start-group'
@@ -2677,6 +2706,7 @@
               ${goalMeter(doneToday.length)}${FI.icon('right')}
               <span class="sr-only">${th('goal.edit')}</span>
             </button>
+            ${!reached && !mistakes ? `<small class="review-reason">${th('today.goalHelp')}</small>` : ''}
             ${mistakes ? `<button class="queue-count" data-act="mistakes">${th('today.reviewTotal', { n: mistakes })}${FI.icon('right')}</button>` : ''}
             ${batch ? `<small class="review-reason">${th(`review.focus.${batch.reason}`)} · ${esc(kindName(batch.kind))}</small>` : ''}
           </div>
@@ -2728,6 +2758,7 @@
         <div class="today-topline"><p class="today-date">${esc(todayDateLine())}</p>${starBalance()}</div>
         <h1 class="today-greet">${FI.Holiday?.greeting(uiLang()) || `${th(`today.greet.${slot}`)}<span class="pill teal">${th(`today.greet.fi.${slot}`)}</span>`}</h1>
       </header>
+      ${practiceShortcuts(reviews)}
       <div class="today-board">
       <div class="today-plan">
       ${task}
@@ -2829,7 +2860,7 @@
 
   /* ── 我的 tab ─────────────────────────────────────────────── */
   const { weekPanel, backupScope } = FI.reportView({
-    uiLang, th, today, esc, modeShort, savedGroup, mistakeEntries, groupById, pack
+    uiLang, th, today, esc, modeShort, mistakeEntries, groupById, pack
   })
   let courseCheck = null
   function startCourseCheck(level) {
@@ -4078,6 +4109,9 @@
         requestAnimationFrame(() => window.scrollTo(0, scrollY))
         break
       }
+      case 'practice-word': startGroup(FI.Study.practiceGroup(state, 'word').id); break
+      case 'practice-sentence': startGroup(FI.Study.practiceGroup(state, 'sentence').id); break
+      case 'practice-review': reviewWords(); break
       case 'start-group': startGroup(el.dataset.id); break
       case 'games': navigate('games'); break
       case 'codex': navigate('codex'); break
@@ -4442,6 +4476,7 @@
     if (!el) return
     const act = el.dataset.modal
     if (act === 'cancel') { closeModal(); return }
+    if (act === 'practice-word') { closeModal(); startGroup(FI.Study.practiceGroup(state, 'word').id); return }
     if (act === 'cal-prev' || act === 'cal-next') {
       const delta = act === 'cal-next' ? 1 : -1
       openCalendar(new Date(ui.month.getFullYear(), ui.month.getMonth() + delta, 1, 12), `[data-modal="${act}"]:enabled`)
@@ -4597,7 +4632,7 @@
     if (act === 'memory-start') {
       closeModal(); navigate('today'); window.scrollTo(0, 0); return
     }
-    if (act === 'memory-resume') { closeModal(); resumeSession(FI.Store.REVIEW_ID); return }
+    if (act === 'memory-resume') { closeModal(); resumeSession(FI.Store.pending(state, true)?.groupId); return }
     if (act === 'memory-review') {
       const due = new Set(FI.Progress.memory(state).dueIds)
       const batch = FI.Study.reviewBatch(mistakeEntries().filter(item => due.has(item.id)))

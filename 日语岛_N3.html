@@ -2880,6 +2880,27 @@ kbd{border:var(--stroke);border-bottom-width:2px;border-radius:6px;background:va
 .ja-exchange:hover,.ja-exchange[data-voice]{border-color:var(--blue);color:var(--blue)}
 .ja-more-beats summary{cursor:pointer;font-size:14px;color:var(--blue);padding-block:4px}
 .ja-more-beats .ja-contrasts{margin-top:8px}
+
+/* Keep all three study choices visible above the last session. */
+.practice-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(7px,1.3vw,16px);margin-bottom:var(--gap)}
+.practice-link{--tone:var(--blue);--tint:var(--blue-soft);display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;padding:14px 6px;border:1px solid color-mix(in srgb,var(--tone) 30%,var(--surface));border-radius:var(--radius-card);background:var(--surface);color:var(--tone);text-align:left;cursor:pointer}
+.practice-link[data-act=practice-word]{background:var(--tone);color:var(--surface);border-color:transparent}
+.practice-link[data-act=practice-sentence]{--tone:var(--teal);--tint:var(--teal-soft)}
+.practice-link[data-act=practice-review]{--tone:var(--amber);--tint:var(--amber-soft)}
+.practice-link .ico{width:2.7rem;height:2.7rem;padding:.6rem;background:var(--tint);border-radius:50%}
+.practice-link[data-act=practice-word] .ico{background:color-mix(in srgb,currentColor 15%,transparent)}
+.practice-link span{min-width:0;overflow-wrap:anywhere}
+.practice-link b,.practice-link small{display:block;line-height:1.35}
+.practice-link b{font-size:1.1rem;font-weight:700}
+.practice-link small{font-size:.8rem;margin-top:3px}
+@media(hover:hover){.practice-link:hover{border-color:var(--tone);box-shadow:var(--shadow)}.practice-link[data-act=practice-word]:hover{background:var(--blue-hover)}}
+.practice-link:active{transform:translateY(1px)}
+@media(max-width:620px){
+ .practice-link{flex-direction:column;gap:4px;padding:10px 2px;text-align:center;border-radius:14px}
+ .practice-link .ico{width:1.55rem;height:1.55rem;padding:0;background:none!important}
+ .practice-link b{font-size:clamp(.86rem,3.9vw,1.05rem)}
+ .practice-link small{font-size:clamp(.7rem,3vw,.8rem)}
+}
 </style>
 </head>
 <body>
@@ -4409,6 +4430,20 @@ window.FI_LIBRARY = {"format":"japanese-island-library","schema":2,"id":"kyoto",
     'groups.visibleCount': '显示 {{n}} / {{total}} 组',
     'groups.more': '再显示 {{n}} 组',
     'groups.none': '这个级别的未完成小组都学完了。可以显示全部小组复习，或切换级别。',
+    'today.practice': '选择练习',
+    'today.practice.word': '背单词',
+    'today.practice.sentence': '学句子',
+    'today.practice.group': '{{level}} · 第 {{n}} 组',
+    'today.practice.resume': '{{level}} · 继续第 {{n}} 组',
+    'today.continue.word': '继续背单词',
+    'today.continue.sentence': '继续学句子',
+    'today.goalHelp': '学完一整组单词或句子计 1 组',
+    'today.practice.review': '复习单词',
+    'today.review.resume': '继续复习',
+    'today.review.quick': '待复习 {{n}} 词',
+    'today.review.recap': '回顾上一组',
+    'today.review.empty': '暂无待复习词',
+    'today.review.help': '先点「背单词」学一组。以后可以在这里复习错词和到期的单词，或回顾最近学完的一组。',
     'today.task.title': '今日任务',
     'today.task.meta': '{{id}} · {{title}}',
     'today.task.start': '开始学习',
@@ -5672,6 +5707,20 @@ window.FI_LIBRARY = {"format":"japanese-island-library","schema":2,"id":"kyoto",
     'groups.visibleCount': 'Showing {{n}} of {{total}} groups',
     'groups.more': 'Show {{n}} more groups',
     'groups.none': 'You have finished every group at this level. Show all groups to review, or choose another level.',
+    'today.practice': 'Choose practice',
+    'today.practice.word': 'Words',
+    'today.practice.sentence': 'Sentences',
+    'today.practice.group': '{{level}} · Group {{n}}',
+    'today.practice.resume': '{{level}} · Resume {{n}}',
+    'today.continue.word': 'Resume words',
+    'today.continue.sentence': 'Resume sentences',
+    'today.goalHelp': 'Finish a word or sentence group to count it.',
+    'today.practice.review': 'Review words',
+    'today.review.resume': 'Resume',
+    'today.review.quick': '{{n}} to review',
+    'today.review.recap': 'Last group',
+    'today.review.empty': 'None due',
+    'today.review.help': 'Start with Words. Come back here to review mistakes, due words or your last completed word group.',
     'today.task.title': "Today's task",
     'today.task.meta': '{{id}} · {{title}}',
     'today.task.start': 'Start learning',
@@ -6294,6 +6343,7 @@ window.FI_LIBRARY = {"format":"japanese-island-library","schema":2,"id":"kyoto",
     download: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
     upload: '<path d="M12 15V3M7 8l5-5 5 5M5 21h14"/>',
     trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',
+    dialogue: '<path d="M14 14H8l-5 4V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2Z"/><path d="M19 8a2 2 0 0 1 2 2v11l-4-3h-6a2 2 0 0 1-2-2M7 7h5M7 10h3"/>',
     refresh: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>',
     play: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
     pause: '<path d="M8.5 6v12M15.5 6v12" stroke-width="3.5"/>',
@@ -6469,6 +6519,28 @@ window.FI_LIBRARY = {"format":"japanese-island-library","schema":2,"id":"kyoto",
     const begin = after ? Math.max(from, order.get(after) + 1) : from
     return groups.slice(begin).find(g => state.groups[g.id]?.status !== 'completed') ?? null
   }
+  function practiceGroup(state, kind) {
+    const paused = FI.Store.pending(state, false, kind)
+    if (paused && order.has(paused.groupId)) return groups[order.get(paused.groupId)]
+    const first = start(state)
+    // A sentence starting point should not skip the words of that level.
+    const pool = groups.filter(g => g.kind === kind)
+    const from = first?.kind === kind ? order.get(first.id)
+      : order.get(pool.find(g => g.level === first?.level)?.id) ?? 0
+    const available = pool.filter(g => order.get(g.id) >= from)
+    return available.find(g => state.groups[g.id]?.status !== 'completed') ?? available[0] ?? pool[0]
+  }
+
+  function wordReview(state, reviews) {
+    const paused = FI.Store.pending(state, true, 'word')
+    if (paused) return { mode: 'resume', id: paused.groupId }
+    const words = reviews.filter(item => item.kind === 'word')
+    if (words.length) return { mode: 'quick', ids: reviewBatch(words).ids, count: words.length }
+    const recent = groups.filter(g => g.kind === 'word' && state.groups[g.id]?.status === 'completed')
+      .sort((a, b) => (state.groups[b.id].completedAt ?? '').localeCompare(state.groups[a.id].completedAt ?? ''))[0]
+    return recent ? { mode: 'recap', ids: recent.itemIds } : { mode: 'empty' }
+  }
+
   function setStart(state, level, id) {
     const group = groups[order.get(id)]
     const selected = group?.level === level ? group : groups.find(g => g.level === level)
@@ -6759,7 +6831,7 @@ window.FI_LIBRARY = {"format":"japanese-island-library","schema":2,"id":"kyoto",
     }
     return merged
   }
-  FI.Study = { mastery, recallMode, weekDrill, greeting, opening, start, assumed, next, setStart, refreshSample, sampleIds, compareReviews, reviewBatch, levelProgress, weekReport, trackResult, restoreResults, summary, starsFor, reward, readingStars, totalStars, groupStars, mergeStars }
+  FI.Study = { mastery, recallMode, weekDrill, greeting, opening, start, assumed, next, practiceGroup, wordReview, setStart, refreshSample, sampleIds, compareReviews, reviewBatch, levelProgress, weekReport, trackResult, restoreResults, summary, starsFor, reward, readingStars, totalStars, groupStars, mergeStars }
 })()
 
 </script>
@@ -6780,7 +6852,9 @@ window.FI_LIBRARY = {"format":"japanese-island-library","schema":2,"id":"kyoto",
   // key. Loading another tab's data must never authorise an older writer.
   const snapshots = new WeakMap()
   const REVIEW_ID = 'MISTAKE-REVIEW'
-  const checkpointIds = new Set([REVIEW_ID, ...window.FI_DATA.groups.groups.map(g => g.id)])
+  // Each kind of review can now be paused without replacing the other.
+  const reviewId = kind => kind === 'sentence' ? 'SENTENCE-REVIEW' : REVIEW_ID
+  const checkpointIds = new Set([REVIEW_ID, reviewId('sentence'), ...window.FI_DATA.groups.groups.map(g => g.id)])
   let contentMigrationNotice = null
   /* Study days use LOCAL dates. toISOString() would shift GMT+8 learners to
      the previous day during 00:00-08:00 and silently break a streak. */
@@ -7018,7 +7092,8 @@ window.FI_LIBRARY = {"format":"japanese-island-library","schema":2,"id":"kyoto",
     state.session = restoreSession(state.session)
     for (const [id, saved] of Object.entries(parked)) {
       if (!checkpointIds.has(id) || id !== saved?.groupId || id === state.session?.groupId) continue
-      if (restoreSession(saved)) state.checkpoints[id] = saved
+      const restored = restoreSession(saved)
+      if (restored && restored.groupId !== state.session?.groupId) state.checkpoints[restored.groupId] = restored
     }
     if (!state.session) state.paused = false
     // A content-pack upgrade used to leave a permanent banner: the version
@@ -7037,6 +7112,7 @@ window.FI_LIBRARY = {"format":"japanese-island-library","schema":2,"id":"kyoto",
   }
 
   function restoreSession(s) {
+    if (s?.review && s.groupId === REVIEW_ID) s.groupId = reviewId(s.kind)
     if (!Array.isArray(s?.pipeline) || s.phase === 'complete' || s.pipeline.some(m =>
       m !== 'memorize' && m !== 'complete' && !(FI.PRACTICE_MODES ?? []).includes(m))) return null
     if (['cloze', 'dictation'].includes(s.phase) && s.round?.questions?.length &&
@@ -7070,6 +7146,13 @@ window.FI_LIBRARY = {"format":"japanese-island-library","schema":2,"id":"kyoto",
       }
     }
     return s
+  }
+
+  // Switching groups re-inserts the previous group at the end of checkpoints.
+  function pending(state, review, kind) {
+    const matches = s => s && Boolean(s.review) === review && (!kind || s.kind === kind)
+    if (matches(state.session)) return state.session
+    return Object.values(state.checkpoints ?? {}).reverse().find(matches)
   }
 
   function checkpoint(state, id) {
@@ -7845,7 +7928,7 @@ window.FI_LIBRARY = {"format":"japanese-island-library","schema":2,"id":"kyoto",
     return state
   }
 
-  FI.Store = { KEY, REVIEW_ID, checkpoint, activate, release, stale, reviewIntervals: Object.freeze(REVIEW_INTERVALS), load, save, reset, event, touchGroup, recordChoice, recordRound, recordQuickAnswer, recordGame, resolveMistakes, clearMistakes, removeReviewItem, dueReviewIds, reviewQueueIds, addReadingCard, forgetExpression, rateReadingCard, recordComplete, todayGroups, logToday, buildExport, parseImport, verifyChecksum, diff, merge, overwrite, takeContentMigration: () => { const n = contentMigrationNotice; contentMigrationNotice = null; return n } }
+  FI.Store = { KEY, REVIEW_ID, reviewId, pending, checkpoint, activate, release, stale, reviewIntervals: Object.freeze(REVIEW_INTERVALS), load, save, reset, event, touchGroup, recordChoice, recordRound, recordQuickAnswer, recordGame, resolveMistakes, clearMistakes, removeReviewItem, dueReviewIds, reviewQueueIds, addReadingCard, forgetExpression, rateReadingCard, recordComplete, todayGroups, logToday, buildExport, parseImport, verifyChecksum, diff, merge, overwrite, takeContentMigration: () => { const n = contentMigrationNotice; contentMigrationNotice = null; return n } }
 })()
 
 </script>
@@ -8313,7 +8396,7 @@ window.FI_LIBRARY = {"format":"japanese-island-library","schema":2,"id":"kyoto",
         month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
       })
       let action = 'start'
-      if (FI.Store.checkpoint(state, FI.Store.REVIEW_ID)) action = 'resume'
+      if (FI.Store.pending(state, true)) action = 'resume'
       else if (dueIds.length) action = 'review'
       const key = action === 'review' ? 'memory.due' : 'memory.' + action
       const plan = action === 'start' && date ? FI.icon('clock') + th('memory.next', { date })
@@ -11507,7 +11590,7 @@ window.FI.createPronunciation = function ({ app, esc, t, th, toast, FAST }) {
 </script>
 <script>
 // Read state at render time: a restore can replace the active profile.
-window.FI.reportView = function ({ uiLang, th, today, esc, modeShort, savedGroup, mistakeEntries, groupById, pack }) {
+window.FI.reportView = function ({ uiLang, th, today, esc, modeShort, mistakeEntries, groupById, pack }) {
   const FI = window.FI
   function backupScope(state) {
     const paused = Object.keys(state.checkpoints).length + Number(Boolean(state.session))
@@ -11539,7 +11622,7 @@ window.FI.reportView = function ({ uiLang, th, today, esc, modeShort, savedGroup
   }
   function weekPanel(state,selectedDay) {
     const report = FI.Study.weekReport(state)
-    const drill = !savedGroup(FI.Store.REVIEW_ID) && FI.Study.weekDrill(state, mistakeEntries())
+    const drill = !FI.Store.pending(state, true) && FI.Study.weekDrill(state, mistakeEntries())
     const { week, days, change } = report
     const selected = week.find(row => row.day === selectedDay)
     const stats = selected ?? report
@@ -13440,7 +13523,7 @@ window.FI_CARD_THUMBS = {"assets/illustrations/atlas-bay.webp":"data:image/webp;
     if (itemIds.some((id) => !source(kind).has(id))) { toast(t('mistake.sameKind')); return }
     const levels = [...new Set(itemIds.map((id) => source(kind).get(id)?.cefr).filter(Boolean))]
     const g = {
-      id: FI.Store.REVIEW_ID,
+      id: FI.Store.reviewId(kind),
       title: t('mistake.review.group'),
       titleEn: 'Mistake review',
       kind,
@@ -15243,6 +15326,35 @@ window.FI_CARD_THUMBS = {"assets/illustrations/atlas-bay.webp":"data:image/webp;
     </section>`
   }
 
+  function practiceShortcuts(reviews) {
+    function button(kind, icon, label) {
+      return `<button type="button" class="practice-link" data-act="practice-${kind}">
+        ${FI.icon(icon)}<span><b>${th('today.practice.' + kind)}</b><small>${label}</small></span>
+      </button>`
+    }
+    function learn(kind, icon) {
+      const g = FI.Study.practiceGroup(state, kind)
+      const n = Number(g.id.split('-').at(-1))
+      const key = savedGroup(g.id) ? 'today.practice.resume' : 'today.practice.group'
+      return button(kind, icon, th(key, { level: g.level, n }))
+    }
+    const review = FI.Study.wordReview(state, reviews)
+    return `<div class="practice-links" role="group" aria-label="${th('today.practice')}">
+      ${learn('word', 'book')}${learn('sentence', 'dialogue')}
+      ${button('review', 'refresh', th('today.review.' + review.mode, { n: review.count }))}
+    </div>`
+  }
+
+  function reviewWords() {
+    const review = FI.Study.wordReview(state, mistakeEntries())
+    if (review.mode === 'resume') return resumeSession(review.id)
+    if (review.mode === 'quick') return startReview(review.ids, { quick: true })
+    if (review.mode === 'recap') return startReview(review.ids, { recap: true })
+    showModal(`<h3>${th('today.review.empty')}</h3><p>${th('today.review.help')}</p>
+      <div class="actions"><button class="btn" data-modal="cancel">${th('common.close')}</button>
+      <button class="btn primary" data-modal="practice-word">${th('today.practice.word')}</button></div>`)
+  }
+
   function renderToday() {
     const target = todayTarget()
     const doneToday = FI.Store.todayGroups(state)
@@ -15250,7 +15362,7 @@ window.FI_CARD_THUMBS = {"assets/illustrations/atlas-bay.webp":"data:image/webp;
     const { completed, words } = FI.Progress.counts(state)
     const reviews = mistakeEntries()
     const mistakes = reviews.length
-    const resumeReview = savedGroup(FI.Store.REVIEW_ID)
+    const resumeReview = FI.Store.pending(state, true)
     const batch = resumeReview ? null : FI.Study.reviewBatch(reviews)
     const reached = doneToday.length >= pref().dailyGoal
     const slot = FI.Study.greeting()
@@ -15278,7 +15390,7 @@ window.FI_CARD_THUMBS = {"assets/illustrations/atlas-bay.webp":"data:image/webp;
       const reviewAction = resumeReview ? 'resume' : batch ? 'review-now' : 'recap'
       const reviewLabel = resumeReview ? th('today.resumeReview')
         : batch ? th('today.reviewDue', { n: batch.ids.length }) : th('today.recap')
-      const cta = paused ? t('today.task.continue')
+      const cta = paused ? t('today.continue.' + g.kind)
         : target.allDone ? t('today.task.relearn')
           : t(doneToday.length ? 'today.nextCount' : g.kind === 'word' ? 'today.newWords' : 'today.newLines', { n: g.itemIds.length })
       const act = paused ? 'resume' : 'start-group'
@@ -15306,6 +15418,7 @@ window.FI_CARD_THUMBS = {"assets/illustrations/atlas-bay.webp":"data:image/webp;
               ${goalMeter(doneToday.length)}${FI.icon('right')}
               <span class="sr-only">${th('goal.edit')}</span>
             </button>
+            ${!reached && !mistakes ? `<small class="review-reason">${th('today.goalHelp')}</small>` : ''}
             ${mistakes ? `<button class="queue-count" data-act="mistakes">${th('today.reviewTotal', { n: mistakes })}${FI.icon('right')}</button>` : ''}
             ${batch ? `<small class="review-reason">${th(`review.focus.${batch.reason}`)} · ${esc(kindName(batch.kind))}</small>` : ''}
           </div>
@@ -15357,6 +15470,7 @@ window.FI_CARD_THUMBS = {"assets/illustrations/atlas-bay.webp":"data:image/webp;
         <div class="today-topline"><p class="today-date">${esc(todayDateLine())}</p>${starBalance()}</div>
         <h1 class="today-greet">${FI.Holiday?.greeting(uiLang()) || `${th(`today.greet.${slot}`)}<span class="pill teal">${th(`today.greet.fi.${slot}`)}</span>`}</h1>
       </header>
+      ${practiceShortcuts(reviews)}
       <div class="today-board">
       <div class="today-plan">
       ${task}
@@ -15458,7 +15572,7 @@ window.FI_CARD_THUMBS = {"assets/illustrations/atlas-bay.webp":"data:image/webp;
 
   /* ── 我的 tab ─────────────────────────────────────────────── */
   const { weekPanel, backupScope } = FI.reportView({
-    uiLang, th, today, esc, modeShort, savedGroup, mistakeEntries, groupById, pack
+    uiLang, th, today, esc, modeShort, mistakeEntries, groupById, pack
   })
   let courseCheck = null
   function startCourseCheck(level) {
@@ -16707,6 +16821,9 @@ window.FI_CARD_THUMBS = {"assets/illustrations/atlas-bay.webp":"data:image/webp;
         requestAnimationFrame(() => window.scrollTo(0, scrollY))
         break
       }
+      case 'practice-word': startGroup(FI.Study.practiceGroup(state, 'word').id); break
+      case 'practice-sentence': startGroup(FI.Study.practiceGroup(state, 'sentence').id); break
+      case 'practice-review': reviewWords(); break
       case 'start-group': startGroup(el.dataset.id); break
       case 'games': navigate('games'); break
       case 'codex': navigate('codex'); break
@@ -17071,6 +17188,7 @@ window.FI_CARD_THUMBS = {"assets/illustrations/atlas-bay.webp":"data:image/webp;
     if (!el) return
     const act = el.dataset.modal
     if (act === 'cancel') { closeModal(); return }
+    if (act === 'practice-word') { closeModal(); startGroup(FI.Study.practiceGroup(state, 'word').id); return }
     if (act === 'cal-prev' || act === 'cal-next') {
       const delta = act === 'cal-next' ? 1 : -1
       openCalendar(new Date(ui.month.getFullYear(), ui.month.getMonth() + delta, 1, 12), `[data-modal="${act}"]:enabled`)
@@ -17226,7 +17344,7 @@ window.FI_CARD_THUMBS = {"assets/illustrations/atlas-bay.webp":"data:image/webp;
     if (act === 'memory-start') {
       closeModal(); navigate('today'); window.scrollTo(0, 0); return
     }
-    if (act === 'memory-resume') { closeModal(); resumeSession(FI.Store.REVIEW_ID); return }
+    if (act === 'memory-resume') { closeModal(); resumeSession(FI.Store.pending(state, true)?.groupId); return }
     if (act === 'memory-review') {
       const due = new Set(FI.Progress.memory(state).dueIds)
       const batch = FI.Study.reviewBatch(mistakeEntries().filter(item => due.has(item.id)))

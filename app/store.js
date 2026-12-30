@@ -14,7 +14,9 @@
   // key. Loading another tab's data must never authorise an older writer.
   const snapshots = new WeakMap()
   const REVIEW_ID = 'MISTAKE-REVIEW'
-  const checkpointIds = new Set([REVIEW_ID, ...window.FI_DATA.groups.groups.map(g => g.id)])
+  // Each kind of review can now be paused without replacing the other.
+  const reviewId = kind => kind === 'sentence' ? 'SENTENCE-REVIEW' : REVIEW_ID
+  const checkpointIds = new Set([REVIEW_ID, reviewId('sentence'), ...window.FI_DATA.groups.groups.map(g => g.id)])
   let contentMigrationNotice = null
   /* Study days use LOCAL dates. toISOString() would shift GMT+8 learners to
      the previous day during 00:00-08:00 and silently break a streak. */
@@ -252,7 +254,8 @@
     state.session = restoreSession(state.session)
     for (const [id, saved] of Object.entries(parked)) {
       if (!checkpointIds.has(id) || id !== saved?.groupId || id === state.session?.groupId) continue
-      if (restoreSession(saved)) state.checkpoints[id] = saved
+      const restored = restoreSession(saved)
+      if (restored && restored.groupId !== state.session?.groupId) state.checkpoints[restored.groupId] = restored
     }
     if (!state.session) state.paused = false
     // A content-pack upgrade used to leave a permanent banner: the version
@@ -271,6 +274,7 @@
   }
 
   function restoreSession(s) {
+    if (s?.review && s.groupId === REVIEW_ID) s.groupId = reviewId(s.kind)
     if (!Array.isArray(s?.pipeline) || s.phase === 'complete' || s.pipeline.some(m =>
       m !== 'memorize' && m !== 'complete' && !(FI.PRACTICE_MODES ?? []).includes(m))) return null
     if (['cloze', 'dictation'].includes(s.phase) && s.round?.questions?.length &&
@@ -304,6 +308,13 @@
       }
     }
     return s
+  }
+
+  // Switching groups re-inserts the previous group at the end of checkpoints.
+  function pending(state, review, kind) {
+    const matches = s => s && Boolean(s.review) === review && (!kind || s.kind === kind)
+    if (matches(state.session)) return state.session
+    return Object.values(state.checkpoints ?? {}).reverse().find(matches)
   }
 
   function checkpoint(state, id) {
@@ -1079,5 +1090,5 @@
     return state
   }
 
-  FI.Store = { KEY, REVIEW_ID, checkpoint, activate, release, stale, reviewIntervals: Object.freeze(REVIEW_INTERVALS), load, save, reset, event, touchGroup, recordChoice, recordRound, recordQuickAnswer, recordGame, resolveMistakes, clearMistakes, removeReviewItem, dueReviewIds, reviewQueueIds, addReadingCard, forgetExpression, rateReadingCard, recordComplete, todayGroups, logToday, buildExport, parseImport, verifyChecksum, diff, merge, overwrite, takeContentMigration: () => { const n = contentMigrationNotice; contentMigrationNotice = null; return n } }
+  FI.Store = { KEY, REVIEW_ID, reviewId, pending, checkpoint, activate, release, stale, reviewIntervals: Object.freeze(REVIEW_INTERVALS), load, save, reset, event, touchGroup, recordChoice, recordRound, recordQuickAnswer, recordGame, resolveMistakes, clearMistakes, removeReviewItem, dueReviewIds, reviewQueueIds, addReadingCard, forgetExpression, rateReadingCard, recordComplete, todayGroups, logToday, buildExport, parseImport, verifyChecksum, diff, merge, overwrite, takeContentMigration: () => { const n = contentMigrationNotice; contentMigrationNotice = null; return n } }
 })()

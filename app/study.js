@@ -35,6 +35,28 @@
     const begin = after ? Math.max(from, order.get(after) + 1) : from
     return groups.slice(begin).find(g => state.groups[g.id]?.status !== 'completed') ?? null
   }
+  function practiceGroup(state, kind) {
+    const paused = FI.Store.pending(state, false, kind)
+    if (paused && order.has(paused.groupId)) return groups[order.get(paused.groupId)]
+    const first = start(state)
+    // A sentence starting point should not skip the words of that level.
+    const pool = groups.filter(g => g.kind === kind)
+    const from = first?.kind === kind ? order.get(first.id)
+      : order.get(pool.find(g => g.level === first?.level)?.id) ?? 0
+    const available = pool.filter(g => order.get(g.id) >= from)
+    return available.find(g => state.groups[g.id]?.status !== 'completed') ?? available[0] ?? pool[0]
+  }
+
+  function wordReview(state, reviews) {
+    const paused = FI.Store.pending(state, true, 'word')
+    if (paused) return { mode: 'resume', id: paused.groupId }
+    const words = reviews.filter(item => item.kind === 'word')
+    if (words.length) return { mode: 'quick', ids: reviewBatch(words).ids, count: words.length }
+    const recent = groups.filter(g => g.kind === 'word' && state.groups[g.id]?.status === 'completed')
+      .sort((a, b) => (state.groups[b.id].completedAt ?? '').localeCompare(state.groups[a.id].completedAt ?? ''))[0]
+    return recent ? { mode: 'recap', ids: recent.itemIds } : { mode: 'empty' }
+  }
+
   function setStart(state, level, id) {
     const group = groups[order.get(id)]
     const selected = group?.level === level ? group : groups.find(g => g.level === level)
@@ -325,5 +347,5 @@
     }
     return merged
   }
-  FI.Study = { mastery, recallMode, weekDrill, greeting, opening, start, assumed, next, setStart, refreshSample, sampleIds, compareReviews, reviewBatch, levelProgress, weekReport, trackResult, restoreResults, summary, starsFor, reward, readingStars, totalStars, groupStars, mergeStars }
+  FI.Study = { mastery, recallMode, weekDrill, greeting, opening, start, assumed, next, practiceGroup, wordReview, setStart, refreshSample, sampleIds, compareReviews, reviewBatch, levelProgress, weekReport, trackResult, restoreResults, summary, starsFor, reward, readingStars, totalStars, groupStars, mergeStars }
 })()

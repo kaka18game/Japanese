@@ -162,7 +162,7 @@
         month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
       })
       let action = 'start'
-      if (FI.Store.checkpoint(state, FI.Store.REVIEW_ID)) action = 'resume'
+      if (FI.Store.pending(state, true)) action = 'resume'
       else if (dueIds.length) action = 'review'
       const key = action === 'review' ? 'memory.due' : 'memory.' + action
       const plan = action === 'start' && date ? FI.icon('clock') + th('memory.next', { date })

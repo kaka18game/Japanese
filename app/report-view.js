@@ -1,5 +1,5 @@
 // Read state at render time: a restore can replace the active profile.
-window.FI.reportView = function ({ uiLang, th, today, esc, modeShort, savedGroup, mistakeEntries, groupById, pack }) {
+window.FI.reportView = function ({ uiLang, th, today, esc, modeShort, mistakeEntries, groupById, pack }) {
   const FI = window.FI
   function backupScope(state) {
     const paused = Object.keys(state.checkpoints).length + Number(Boolean(state.session))
@@ -31,7 +31,7 @@ window.FI.reportView = function ({ uiLang, th, today, esc, modeShort, savedGroup
   }
   function weekPanel(state,selectedDay) {
     const report = FI.Study.weekReport(state)
-    const drill = !savedGroup(FI.Store.REVIEW_ID) && FI.Study.weekDrill(state, mistakeEntries())
+    const drill = !FI.Store.pending(state, true) && FI.Study.weekDrill(state, mistakeEntries())
     const { week, days, change } = report
     const selected = week.find(row => row.day === selectedDay)
     const stats = selected ?? report
